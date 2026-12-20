@@ -51,6 +51,8 @@ case "$(uname -s)" in
     ;;
   *) echo "Use macOS or Linux." >&2; exit 1 ;;
 esac
+# Bash may still resolve the system Node after a user-local install.
+hash -r
 python_ok || { echo "Install Python 3.11+ and retry." >&2; exit 1; }
 node_ok || { echo "Install Node 22+ and retry." >&2; exit 1; }
 for spec in codex:@openai/codex claude:@anthropic-ai/claude-code ast-grep:@ast-grep/cli; do
