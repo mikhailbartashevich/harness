@@ -8,12 +8,11 @@ import subprocess as sp
 import tomllib
 from pathlib import Path
 
-import weekly
-from remote import FILES
+from harness.bundle import FILES
+from harness.insights.scheduler import schedule
+from harness.runtime import DATA, ROOT
 
-ROOT = Path(__file__).resolve().parent
 HOME = Path.home()
-DATA = HOME / ".local/share/harness"
 APP = DATA / "app"
 CODEX = Path(os.environ.get("CODEX_HOME", HOME / ".codex"))
 CLAUDE = Path(os.environ.get("CLAUDE_CONFIG_DIR", HOME / ".claude"))
@@ -156,7 +155,7 @@ def install_mcp():
 
 if __name__ == "__main__":
     os.umask(0o077)
-    pins = json.loads((ROOT / "sources.json").read_text())
+    pins = json.loads((ROOT / "config/sources.json").read_text())
     sources = {repo: source(repo, sha) for repo, sha in pins.items()}
     install_runtime()
     install_skills(sources)
@@ -165,6 +164,6 @@ if __name__ == "__main__":
     link(APP / "harness", HOME / ".local/bin/harness")
     install_path()
     if HOME.resolve() == Path(pwd.getpwuid(os.getuid()).pw_dir).resolve():
-        scheduled = weekly.schedule(HOME)
+        scheduled = schedule(HOME)
         print("Weekly review: Monday 09:00" if scheduled else "Weekly review: on next CLI use")
     print("Installed. OAuth and hook approval are separate.")

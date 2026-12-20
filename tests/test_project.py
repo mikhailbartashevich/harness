@@ -9,9 +9,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-import install
-import project
-from common import Stop, git, output, save
+from harness.runtime import Stop, git, output, save
+from harness.setup import install, project, toolchain
 
 
 class Project(unittest.TestCase):
@@ -46,7 +45,7 @@ class Project(unittest.TestCase):
         self.assertEqual(checks["lint"], ["npm", "run", "lint"])
         dep = Path("node_modules/local-demo")
         self.assertTrue(dep.exists())
-        with patch("project.execute", wraps=project.execute) as run:
+        with patch.object(toolchain, "execute", wraps=toolchain.execute) as run:
             project.prepare({})
             self.assertFalse(any(c.args[:2] == ("npm", "ci") for c in run.call_args_list))
         shutil.rmtree("node_modules")
@@ -67,8 +66,8 @@ class Project(unittest.TestCase):
             )
 
         with (
-            patch("project.execute", side_effect=agent) as call,
-            patch("project.ensure_tools", return_value=[]),
+            patch("harness.setup.project.execute", side_effect=agent) as call,
+            patch("harness.setup.project.ensure_tools", return_value=[]),
         ):
             for _ in range(2):
                 checks = project.prepare({})
@@ -79,7 +78,7 @@ class Project(unittest.TestCase):
         def agent(*args, **kwargs):
             save(args[args.index("-o") + 1], {"manager": "npm", "lint": "touch unexpected", "blocker": ""})
 
-        with patch("project.execute", side_effect=agent), self.assertRaises(Stop):
+        with patch("harness.setup.project.execute", side_effect=agent), self.assertRaises(Stop):
             project.ask_setup({"scripts": {"check": "eslint"}}, {"lint"}, "npm", self.root / "plan.json")
 
     def test_independent_runtime_and_path(self):
@@ -99,8 +98,8 @@ class Project(unittest.TestCase):
 
     def test_pinned_manager_and_node(self):
         Path(".nvmrc").write_text("v22.10.0")
-        with patch("project.ensure_tool", return_value="1.0.0") as ensure:
-            project.ensure_tools({}, "pnpm", "9.1.0")
+        with patch.object(toolchain, "ensure_tool", return_value="1.0.0") as ensure:
+            toolchain.ensure_tools({}, "pnpm", "9.1.0")
             self.assertEqual(
                 [c.args for c in ensure.call_args_list], [("node", "22.10.0"), ("pnpm", "9.1.0")]
             )

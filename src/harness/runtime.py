@@ -7,7 +7,7 @@ import signal
 import subprocess as sp
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 DATA = Path.home() / ".local/share/harness"
 CONFIG = Path.home() / ".config/harness/config.json"
 

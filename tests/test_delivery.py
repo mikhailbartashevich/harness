@@ -1,7 +1,6 @@
 """Use real Git repositories. Replace only model and hosted service boundaries."""
 
 import contextlib
-import io
 import json
 import os
 import subprocess as sp
@@ -10,12 +9,10 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-import ci
-import pipeline
-from common import Stop, git, issue_id
-from pipeline import Delivery
-from project import commands
-from remote import FILES, archive, remote
+from harness.delivery import ci, pipeline
+from harness.delivery.pipeline import Delivery
+from harness.runtime import Stop, git, issue_id
+from harness.setup.project import commands
 
 
 def check(status):
@@ -46,22 +43,6 @@ class Rules(unittest.TestCase):
         self.assertEqual(ci.classify([check("SUCCESS"), check("SKIPPED")]), [])
         self.assertEqual(ci.classify([{"state": "SUCCESS"}]), [])
         self.assertEqual(ci.classify([check("FAILURE")]), [check("FAILURE")])
-
-    def test_deploy_allowlist(self):
-        import tarfile
-
-        with tarfile.open(fileobj=io.BytesIO(archive())) as bundle:
-            self.assertEqual(bundle.getnames(), list(FILES))
-            self.assertTrue(all(entry.isfile() for entry in bundle))
-
-    def test_remote_quoting(self):
-        config = {"coder": {"repo": "/work/a dir; echo bad", "workspace": "night"}}
-        with patch("remote.read_json", return_value=config), patch("remote.ssh") as ssh:
-            remote("night", "ABC-1")
-            job = ssh.call_args.args[1]
-            self.assertIn("tmux new-session -d", job)
-            self.assertIn("'/work/a dir; echo bad'", job)
-            self.assertIn("harness-ABC-1", job)
 
 
 class GitFlow(unittest.TestCase):
@@ -158,10 +139,10 @@ class GitFlow(unittest.TestCase):
             return monitor(*args, interval=0, timeout=10)
 
         with (
-            patch.object(self.delivery, "codex", self.change),
-            patch("pipeline.output", self.github),
-            patch("ci.monitor", fast),
-            patch("ci.pr_info", side_effect=polls),
+            patch.object(self.delivery.agents, "codex", self.change),
+            patch("harness.delivery.pipeline.output", self.github),
+            patch("harness.delivery.ci.monitor", fast),
+            patch("harness.delivery.ci.pr_info", side_effect=polls),
         ):
             self.delivery.run(local=local)
 
@@ -220,7 +201,10 @@ class GitFlow(unittest.TestCase):
         self.assertEqual(self.edits, 3)
 
     def test_retry_after_setup_interruption(self):
-        with patch("project.prepare", side_effect=Stop("Registry login needed")), self.assertRaises(Stop):
+        with (
+            patch("harness.setup.project.prepare", side_effect=Stop("Registry login needed")),
+            self.assertRaises(Stop),
+        ):
             self.deliver([], local=True)
         self.assertEqual(git("branch", "--show-current"), self.branch)
         self.deliver([], local=True)
@@ -228,7 +212,7 @@ class GitFlow(unittest.TestCase):
 
     def test_failed_checks_never_push(self):
         self.steps["lint"] = ["false"]
-        with patch("project.commands", return_value=self.steps), self.assertRaises(Stop):
+        with patch("harness.setup.project.commands", return_value=self.steps), self.assertRaises(Stop):
             self.deliver([])
         self.assertEqual(self.publish, [])
         self.assertEqual(git("ls-remote", "--heads", "origin", self.branch), "")
@@ -249,9 +233,9 @@ class GitFlow(unittest.TestCase):
             line = json.dumps({"type": "turn.completed", "usage": {"input_tokens": 130}})
             return sp.CompletedProcess(args, 0, line, "")
 
-        with patch("pipeline.execute", codex):
+        with patch("harness.delivery.agents.execute", codex):
             self.delivery.run(plan_only=True)
-        self.assertEqual(self.delivery.usage[0]["usage"]["input_tokens"], 130)
+        self.assertEqual(self.delivery.agents.usage[0]["usage"]["input_tokens"], 130)
         self.assertEqual(git("branch", "--show-current"), "main")
 
     def test_review_instructions(self):
@@ -268,7 +252,7 @@ class GitFlow(unittest.TestCase):
             return sp.CompletedProcess(args, 0, json.dumps(data), "")
 
         original = pipeline.execute
-        with patch("pipeline.execute", reviewer):
+        with patch("harness.delivery.agents.execute", reviewer):
             self.deliver([], local=True)
 
     def test_reviewer_failure(self):

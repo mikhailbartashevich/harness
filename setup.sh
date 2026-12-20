@@ -29,7 +29,7 @@ recover_setup() {
   local status=$?
   trap - ERR
   if [[ $mode == interactive && -t 0 ]] && has codex; then
-    exec codex "Setup failed. Read SETUP.md. Inspect the machine, resolve the first failed prerequisite, rerun ./setup.sh --non-interactive and finish the interview. Never print secrets."
+    exec codex "Setup failed. Read docs/setup.md. Inspect the machine, resolve the first failed prerequisite, rerun ./setup.sh --non-interactive and finish the interview. Never print secrets."
   fi
   exit "$status"
 }
@@ -71,7 +71,7 @@ done
 if [[ $mode != --workspace ]] && ! has coder; then
   download_run https://coder.com/install.sh --method=standalone --prefix="$HOME/.local"
 fi
-python3 -B install.py
+PYTHONPATH="$PWD/src" python3 -BP -m harness.setup.install
 if [[ $mode == interactive ]]; then
   exec "$HOME/.local/bin/harness" configure
 fi

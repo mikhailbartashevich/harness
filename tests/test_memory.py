@@ -7,9 +7,8 @@ from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch
 
-import memory
-import weekly
-from common import save
+from harness.insights import memory, scheduler, weekly
+from harness.runtime import save
 
 
 def note(**changes):
@@ -33,7 +32,7 @@ class Memory(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.data = Path(tmp.name)
         self.folder = self.data / "memory/demo"
-        with patch("memory.repository", return_value="demo"):
+        with patch("harness.insights.memory.repository", return_value="demo"):
             self.outcome = memory.Outcome(self.data, "ENG-1", "001")
 
     def test_learn_only_from_green_and_supersede_after_correction(self):
@@ -70,7 +69,10 @@ class Memory(unittest.TestCase):
                 self.folder / f"feedback/{i}.json",
                 note(finished=last_week, issue=f"ENG-{i}", effect=effect),
             )
-        with patch("weekly.DATA", self.data), patch("weekly.shutil.which", return_value=None):
+        with (
+            patch("harness.insights.weekly.DATA", self.data),
+            patch("harness.insights.weekly.shutil.which", return_value=None),
+        ):
             weekly.report(True, datetime(2026, 12, 21, 8))
             self.assertFalse((self.data / "reports").exists())
             weekly.report(True, datetime(2026, 12, 21, 9))
@@ -90,18 +92,18 @@ class Memory(unittest.TestCase):
             self.assertEqual(first, report.stat().st_mtime_ns)
 
     def test_scheduler(self):
-        with patch("weekly.sp.run") as run:
+        with patch("harness.insights.scheduler.sp.run") as run:
             run.return_value.returncode = 0
-            with patch("weekly.sys.platform", "darwin"):
-                self.assertTrue(weekly.schedule(self.data))
+            with patch("harness.insights.scheduler.sys.platform", "darwin"):
+                self.assertTrue(scheduler.schedule(self.data))
                 spec = plistlib.loads(
                     (self.data / "Library/LaunchAgents/local.harness.weekly.plist").read_bytes()
                 )
                 self.assertEqual(spec["StartCalendarInterval"]["Weekday"], 1)
                 self.assertEqual(spec["ProgramArguments"][-2:], ["weekly", "--due"])
             with (
-                patch("weekly.sys.platform", "linux"),
-                patch("weekly.shutil.which", return_value="systemctl"),
+                patch("harness.insights.scheduler.sys.platform", "linux"),
+                patch("harness.insights.scheduler.shutil.which", return_value="systemctl"),
             ):
-                self.assertTrue(weekly.schedule(self.data))
+                self.assertTrue(scheduler.schedule(self.data))
                 self.assertIn("Mon", (self.data / ".config/systemd/user/harness-weekly.timer").read_text())

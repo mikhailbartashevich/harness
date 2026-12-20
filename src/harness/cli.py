@@ -3,46 +3,15 @@
 import argparse
 import json
 import os
-import shutil
-import subprocess as sp
 import sys
-import tomllib
 from pathlib import Path
 
-import install
-import memory
-import project
-import weekly
-from common import CONFIG, DATA, ROOT, Stop, git, issue_id, read_json, save
-from pipeline import Delivery
-from remote import connect, remote
-
-
-def doctor():
-    for tool in ("git", "gh", "node", "npm", "codex", "claude", "ast-grep", "rg", "tmux", "coder"):
-        print(f"{tool:12} {shutil.which(tool) or 'missing'}")
-    for args in (["gh", "auth", "status"], ["codex", "login", "status"], ["claude", "auth", "status"]):
-        ok = (
-            shutil.which(args[0])
-            and sp.run(args, check=False, stdout=sp.DEVNULL, stderr=sp.DEVNULL).returncode == 0
-        )
-        print(f"{args[0]} auth: {'OK' if ok else 'check sign-in'}")
-    for key in ("user.name", "user.email"):
-        ok = (
-            shutil.which("git")
-            and sp.run(["git", "config", "--get", key], stdout=sp.DEVNULL, check=False).returncode == 0
-        )
-        print(f"Git {key}: {'set' if ok else 'missing'}")
-    for folder in (Path.home() / ".agents/skills", install.CLAUDE / "skills"):
-        print(f"{folder}: {sum(1 for path in folder.glob('*/SKILL.md') if path.is_file())} skills")
-    config = install.CODEX / "config.toml"
-    if config.exists():
-        servers = tomllib.loads(config.read_text()).get("mcp_servers", {})
-        for name in install.SERVERS:
-            print(f"Codex MCP {name}: {'registered' if name in servers else 'missing'}")
-    print("Default project:", read_json(CONFIG).get("project", "current repository"))
-    for name in ("review", "coder"):
-        print(f"{name}: {'configured' if read_json(CONFIG).get(name) else 'optional, skipped'}")
+from harness.delivery.coder import connect, remote
+from harness.delivery.pipeline import Delivery
+from harness.insights import memory, weekly
+from harness.runtime import CONFIG, DATA, ROOT, Stop, git, issue_id, read_json, save
+from harness.setup import project
+from harness.setup.doctor import doctor
 
 
 def configure_review(args):
@@ -59,20 +28,28 @@ def configure_review(args):
     save(CONFIG, config)
 
 
-def main():
-    parser = argparse.ArgumentParser(prog="harness")
-    commands = parser.add_subparsers(dest="action", required=True)
+def parse_args():
+    parser = argparse.ArgumentParser(
+        prog="harness",
+        description="Deliver a Linear issue locally or in a Coder workspace.",
+        epilog="Start with harness configure. Use harness run ENG-123 --plan to inspect an issue.",
+    )
+    commands = parser.add_subparsers(dest="action", required=True, title="commands", metavar="COMMAND")
+    run = commands.add_parser("run", help="Implement, open a draft PR and follow CI")
+    run.add_argument("issue")
+    mode = run.add_mutually_exclusive_group()
+    mode.add_argument("--plan", action="store_true", help="Analyze only")
+    mode.add_argument("--local", action="store_true", help="Leave a checked patch staged")
+
+    commands.add_parser("night", help="Start a detached Coder run").add_argument("issue")
+    commands.add_parser("status", help="Read a night log").add_argument("issue")
+
     commands.add_parser("configure", help="Ask Codex to guide setup")
     commands.add_parser("doctor", help="Inspect tools and sign-in state")
     prep = commands.add_parser(
         "prepare", help="Discover tools, install dependencies and remember the project"
     )
     prep.add_argument("path", nargs="?", default=".")
-    commands.add_parser("memory", help="Show the bounded context for this repository")
-    feedback = commands.add_parser("feedback", help="Record a structured intervention from stdin")
-    feedback.add_argument("issue")
-    report = commands.add_parser("weekly", help="Preview the last seven days")
-    report.add_argument("--due", action="store_true", help=argparse.SUPPRESS)
     review = commands.add_parser("review", help="Select a review package")
     group = review.add_mutually_exclusive_group(required=True)
     group.add_argument("--instructions", metavar="FILE")
@@ -82,14 +59,18 @@ def main():
     coder.add_argument("workspace")
     coder.add_argument("repo", help="Absolute path inside the workspace")
     coder.add_argument("--extend", help="Requested runtime for each night job, e.g. 8h")
-    commands.add_parser("night", help="Start a detached Coder run").add_argument("issue")
-    commands.add_parser("status", help="Read a night log").add_argument("issue")
-    run = commands.add_parser("run", help="Implement, open a draft PR and follow CI")
-    run.add_argument("issue")
-    mode = run.add_mutually_exclusive_group()
-    mode.add_argument("--plan", action="store_true", help="Analyze only")
-    mode.add_argument("--local", action="store_true", help="Leave a checked patch staged")
-    args = parser.parse_args()
+
+    commands.add_parser("memory", help="Show the bounded context for this repository")
+    feedback = commands.add_parser("feedback", help="Record a structured intervention from stdin")
+    feedback.add_argument("issue")
+    report = commands.add_parser("weekly", help="Preview the last seven days")
+    report.add_argument("--due", action="store_true", help=argparse.SUPPRESS)
+
+    return parser.parse_args()
+
+
+def main():
+    args = parse_args()
     if args.action == "weekly":
         return weekly.report(args.due)
     try:
@@ -111,7 +92,7 @@ def main():
             os.execlp(
                 "codex",
                 "codex",
-                "Read SETUP.md. Inspect, install and verify everything you can. Ask only for missing choices or sign-in.",
+                "Read docs/setup.md. Inspect, install and verify everything you can. Ask only for missing choices or sign-in.",
             )
         case "doctor":
             doctor()
@@ -139,11 +120,3 @@ def main():
             delivery = Delivery(issue_id(args.issue))
             print(f"Run log: {delivery.logs}", flush=True)
             delivery.run(args.plan, args.local)
-
-
-if __name__ == "__main__":
-    os.umask(0o077)
-    try:
-        main()
-    except (Stop, ValueError, OSError, sp.CalledProcessError) as error:
-        sys.exit(f"Stopped: {error}")

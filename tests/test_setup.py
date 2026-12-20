@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-import install
+from harness.setup import install
 
 
 class Setup(unittest.TestCase):
@@ -57,7 +57,9 @@ chmod +x "$HOME/.local/bin/node" """,
             config = Path(path) / "config.toml"
             original = '[mcp_servers.linear]\nurl = "https://example.org/custom"\n'
             config.write_text(original)
-            with patch("install.sp.run", return_value=sp.CompletedProcess([], 0, "configured")):
+            with patch(
+                "harness.setup.install.sp.run", return_value=sp.CompletedProcess([], 0, "configured")
+            ):
                 install.install_mcp()
                 first = config.read_text()
                 install.install_mcp()

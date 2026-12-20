@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="264" viewBox="0 0 1200 264" role="img" aria-labelledby="title description">
+  <title id="title">Harness</title>
+  <desc id="description">A ticket moves along three branching paths. The paths converge at a verified change.</desc>
+  <defs>
+    <linearGradient id="sky">
+      <stop stop-color="#0b1821"/>
+      <stop offset="1" stop-color="#102c35"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.2" fill="#9adad5" opacity=".25"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".45" stop-color="white"/>
+    </linearGradient>
+    <mask id="right">
+      <rect x="456" width="744" height="264" fill="url(#fade)"/>
+    </mask>
+    <clipPath id="frame"><rect width="1200" height="264" rx="24"/></clipPath>
+    <g id="node">
+      <circle r="11" fill="#102630" stroke="currentColor" stroke-width="4"/>
+      <circle r="3" fill="currentColor"/>
+    </g>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="264" fill="url(#sky)"/>
+    <rect width="1200" height="264" fill="url(#grid)" mask="url(#right)"/>
+
+    <!-- Two offset rails form the H. -->
+    <g transform="translate(68 78)" fill="none" stroke-linecap="round" stroke-width="16">
+      <path d="M10 14v80M82 14v80M10 70c30 0 42-32 72-32" stroke="#61eed2"/>
+      <path d="M82 14v24" stroke="#ffba72"/>
+    </g>
+    <text x="192" y="164" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="96" letter-spacing="-5" fill="#f3fbf9">Harness</text>
+
+    <!-- The three paths share a start and a single verified endpoint. -->
+    <g fill="none" stroke-linecap="round">
+      <g stroke="#37606a" stroke-width="2">
+        <path d="M628 12h92c48 0 48 48 96 48M660 252h180c48 0 48-48 96-48"/>
+        <path d="M889 12h71c72 0 72 120 144 120h110M1008 252h46c70 0 70-72 156-72"/>
+      </g>
+      <g stroke-width="5">
+        <path d="M648 132h72c72 0 72-72 144-72h60c72 0 72 72 144 72" stroke="#ffba72"/>
+        <path d="M648 132h36c72 0 72 72 144 72h72c72 0 72-72 144-72" stroke="#7ea8ff"/>
+        <path d="M648 132h456" stroke="#61eed2"/>
+      </g>
+    </g>
+    <use href="#node" x="852" y="60" color="#ffba72"/>
+    <use href="#node" x="924" y="60" color="#ffba72"/>
+    <use href="#node" x="780" y="132" color="#61eed2"/>
+    <use href="#node" x="948" y="132" color="#61eed2"/>
+    <use href="#node" x="852" y="204" color="#7ea8ff"/>
+
+    <g transform="translate(648 132)">
+      <rect x="-28" y="-28" width="56" height="56" rx="14" fill="#142e38" stroke="#61eed2" stroke-width="3"/>
+      <path d="m-13-8 8 8-8 8m14 0h12" stroke="#61eed2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+    <circle cx="1104" cy="132" r="47" fill="#61eed2" opacity=".12"/>
+    <circle cx="1104" cy="132" r="33" fill="#61eed2"/>
+    <path d="m1089 132 10 10 20-21" fill="none" stroke="#102630" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  </g>
+</svg>

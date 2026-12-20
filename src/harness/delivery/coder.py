@@ -1,46 +1,12 @@
 """Deploy only the harness code. Authentication stays on each host."""
 
-import io
 import re
 import shlex
 import subprocess as sp
-import tarfile
 from pathlib import Path
 
-from common import CONFIG, ROOT, Stop, issue_id, read_json, save
-
-FILES = (
-    "setup.sh",
-    "install.py",
-    "sources.json",
-    "harness",
-    "common.py",
-    "cli.py",
-    "pipeline.py",
-    "project.py",
-    "memory.py",
-    "weekly.py",
-    "ci.py",
-    "remote.py",
-    "SETUP.md",
-    "INSTALL-REVIEW.md",
-    "skills/linear-to-pr/SKILL.md",
-    "skills/delivery-feedback/SKILL.md",
-)
-
-
-def archive():
-    data = io.BytesIO()
-    with tarfile.open(fileobj=data, mode="w:gz") as tar:
-        for name in FILES:
-            if not (ROOT / name).is_file() or (ROOT / name).is_symlink():
-                raise Stop(f"Expected regular file {name}")
-            entry = tar.gettarinfo(str(ROOT / name), arcname=name)
-            entry.uname = entry.gname = ""
-            entry.uid = entry.gid = 0
-            with (ROOT / name).open("rb") as source:
-                tar.addfile(entry, source)
-    return data.getvalue()
+from harness.bundle import archive
+from harness.runtime import CONFIG, Stop, issue_id, read_json, save
 
 
 def ssh(target, command, data=None):

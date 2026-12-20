@@ -11,7 +11,7 @@ Do not create a PR or execute a delivery ticket during onboarding.
    versions, Git identity, CLI authentication and MCP registrations. Check
    plugin status without displaying credentials. Reuse valid installations.
 2. If the launcher or a core component is missing, run
-   `./setup.sh --non-interactive` from this folder. Diagnose errors from the
+   `./setup.sh --non-interactive` from the Harness root. Diagnose errors from the
    first failed command. Consult official installation instructions when
    necessary. Fix the cause and retry. Do not start another setup interview.
 3. Complete missing authentication with the native login flows. Use
@@ -40,7 +40,7 @@ If local edits exist, leave them alone. Delivery isolates the task automatically
 ## Optional integrations
 
 - If no reviewer is configured, ask **Which review package should I install?
-  You can skip it.** Follow [INSTALL-REVIEW.md](INSTALL-REVIEW.md).
+  You can skip it.** Follow [review package instructions](review.md).
 - On a laptop, inspect the active Coder deployment. Ask **Is Coder available
   now, or should we set it up later?** only if this is unclear. Use
   `coder login URL` when needed. Discover the workspace and project path.

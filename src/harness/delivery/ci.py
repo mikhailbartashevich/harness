@@ -4,7 +4,7 @@ import json
 import re
 import time
 
-from common import Stop, execute, git, output
+from harness.runtime import Stop, execute, git, output
 
 
 def classify(checks):

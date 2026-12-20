@@ -10,7 +10,7 @@ from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from common import execute, read_json, save
+from harness.runtime import execute, read_json, save
 
 
 def repository():
