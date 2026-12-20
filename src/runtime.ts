@@ -20,6 +20,7 @@ export const app = join(data, "app");
 export const configPath = join(home, ".config/harness/config.json");
 export const argv = z.tuple([z.string().min(1)]).rest(z.string());
 export const reviewSchema = z.union([
+  z.strictObject({ codex: z.literal(true) }),
   z.object({ instructions: z.string().min(1) }),
   z.object({ command: argv }),
 ]);

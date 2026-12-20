@@ -6,3 +6,4 @@ coverage/
 *.sqlite*
 evals/frontend/artifacts/
 evals/frontend/generated/
+evals/stages/artifacts/

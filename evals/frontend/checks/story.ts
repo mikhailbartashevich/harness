@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { execaSync } from "execa";
 import { cases, read, record } from "./common.ts";
@@ -11,6 +11,7 @@ mkdirSync(parent, { recursive: true });
 const entries = [];
 try {
   for (const dir of cases("story")) {
+    if (!process.env.RESCORE && existsSync(join(dir, "result.json"))) continue;
     const folder = mkdtempSync(join(parent, "trial-"));
     writeFileSync(
       join(folder, "ViewSwitch.ts"),

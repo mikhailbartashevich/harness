@@ -44,6 +44,7 @@ echo '{"manager":"npm","typecheck":"verify:typing","blocker":""}' > "$2"`,
   for (let i = 0; i < 2; i++)
     expect((await prepare()).typecheck).toEqual(["npm", "run", "verify:typing"]);
   expect(text("../calls").match(/read-only/g)).toHaveLength(1);
+  expect(text("../calls")).toContain("model_reasoning_effort=");
   write(".nvmrc", process.versions.node);
   git("add", ".nvmrc");
   await prepare();

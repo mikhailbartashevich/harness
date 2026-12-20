@@ -50,6 +50,7 @@ new head only if the failure persists.
 
 ## Token use and retry limits
 
+- The [model table](models.md) sets each Codex stage. A read-only planner selects the work type. A separate worker writes tests only if the plan requires them and the scope allows it.
 - Git, local checks, CI polling and Coder dispatch use no model calls.
 - Each repair gets a short task summary and up to 6,000 characters of feedback.
   The runner drops repeated diagnostic lines. It disables Linear and Figma on retries.

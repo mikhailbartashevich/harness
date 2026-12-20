@@ -1,7 +1,8 @@
 import { existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildSync } from "esbuild";
-import { chromium, type Page } from "playwright";
+import { chromium } from "./runtime.ts";
+import type { Page } from "playwright";
 import { cases, prepare, record } from "./common.ts";
 import { compare } from "./visual.ts";
 import type { Api, Member } from "../generated/Api.ts";
@@ -24,7 +25,10 @@ declare global {
   }
 }
 
-const browser = await chromium.launch({ chromiumSandbox: true });
+const browser = await chromium.launch({
+  chromiumSandbox: true,
+  channel: process.env.STORYBOOK_BROWSER,
+});
 type Checks = Record<string, boolean>;
 const views = {
   design:

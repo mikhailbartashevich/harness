@@ -13,8 +13,8 @@ import { z } from "zod";
 import { score } from "./score.ts";
 
 const base = resolve(import.meta.dirname, "..");
-const model = process.env.EVAL_MODEL ?? "gpt-6.3-astra";
-const effort = process.env.EVAL_EFFORT ?? "medium";
+const model = process.env.EVAL_MODEL ?? "auto";
+const effort = model === "auto" ? "auto" : (process.env.EVAL_EFFORT ?? "medium");
 const home = mkdtempSync(join(tmpdir(), "harness-react-"));
 const repo = join(home, "web");
 console.log({ home, model, effort });
@@ -64,7 +64,11 @@ const env=process.env;
 const args=process.argv.slice(2,-1);
 for(let i=args.length-1;i>0;i--)if(args[i].startsWith("mcp_servers.")){args.splice(i-1,2);i--;}
 const input=prompt.replace(/Read RTK-19 via Linear MCP.*$/m,()=>${JSON.stringify(ticket)});
-const result=spawnSync(env.EVAL_CODEX,[...args,"--ignore-user-config","-m",env.EVAL_MODEL,"-c",'model_reasoning_effort="'+env.EVAL_EFFORT+'"',"-"],{input,stdio:["pipe","inherit","inherit"],env:{...env,PATH:env.EVAL_PATH}});
+if(env.EVAL_MODEL!=="auto"){
+ args[args.indexOf("-m")+1]=env.EVAL_MODEL;
+ args[args.findIndex(arg=>arg.startsWith("model_reasoning_effort="))]='model_reasoning_effort="'+env.EVAL_EFFORT+'"';
+}
+const result=spawnSync(env.EVAL_CODEX,[...args,"--ignore-user-config","-"],{input,stdio:["pipe","inherit","inherit"],env:{...env,PATH:env.EVAL_PATH}});
 process.exit(result.status??1);
 `,
   { mode: 0o755 },
@@ -105,6 +109,7 @@ const original = readFileSync(join(repo, "checks.test.ts"));
 const enforce = process.env.EVAL_ENFORCE === "1";
 if (enforce)
   await run(["review", "--command", process.execPath, join(base, "scripts/score.ts"), "."]);
+else if (process.env.EVAL_REVIEW === "1") await run(["review", "--codex"]);
 const deliveryMs = await run(["run", "RTK-19", "--local"]);
 console.log("Delivered in", deliveryMs, "ms");
 const files = command("git", ["diff", "--cached", "--name-only"]).split("\n");
@@ -122,6 +127,9 @@ const usage = z
   .array(
     z.object({
       agent: z.string(),
+      stage: z.string(),
+      model: z.string(),
+      effort: z.string(),
       usage: z.object({
         input_tokens: z.number(),
         cached_input_tokens: z.number().default(0),
@@ -146,6 +154,11 @@ const summary = {
   files,
   attempts: usage.filter((r) => r.agent === "codex").length,
   analysisCalls: usage.filter((r) => r.agent === "analysis").length,
+  stages: usage.map((row) =>
+    model === "auto"
+      ? { stage: row.stage, model: row.model, effort: row.effort }
+      : { stage: row.stage, model, effort },
+  ),
   enforce,
   tests: 63,
   holdout,

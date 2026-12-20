@@ -10,5 +10,5 @@
     "allowImportingTsExtensions": true,
     "types": ["node"]
   },
-  "include": ["checks/*.ts", "models.ts"]
+  "include": ["checks/*.ts", "models.ts", "../stages/*.ts"]
 }

@@ -1,6 +1,6 @@
 # Install the user's review package
 
-This file is for the setup agent. The package is optional.
+This file is for the setup agent. The package is optional. If the user selects built-in Codex review, run `~/.local/bin/harness review --codex` and skip package installation. This starts a separate read-only session after local checks pass.
 
 1. Ask which package to use if the user has not selected one. Accept a local
    path, repository URL, or exact package name. Clarify ambiguous sources.

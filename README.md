@@ -4,7 +4,7 @@
 
 [![Tests](https://github.com/mikhailbartashevich/harness/actions/workflows/test.yml/badge.svg)](https://github.com/mikhailbartashevich/harness/actions/workflows/test.yml) &nbsp; **macOS · Linux** &nbsp; / &nbsp; TypeScript 7 · Node.js 26 · Oxlint · Oxfmt
 
-[Installation](docs/installation.md) · [Project rules](docs/project.md) · [Code review](docs/review.md) · [Coder](docs/coder.md) · [Memory](docs/learning.md)
+[Installation](docs/installation.md) · [Model selection](docs/models.md) · [Project rules](docs/project.md) · [Code review](docs/review.md) · [Coder](docs/coder.md) · [Memory](docs/learning.md)
 
 ## Get started
 
@@ -28,6 +28,7 @@ Ask Codex or Claude Code to **deliver ENG-123**, or pass an issue ID or Linear U
 | Recheck ticket acceptance        | `harness verify ENG-123`      |
 | Open a draft PR and follow CI    | `harness run ENG-123`         |
 | Send the task to Coder           | `harness night ENG-123`       |
+| Inspect active model defaults    | `harness models`              |
 | Check the remote run             | `harness status ENG-123`      |
 
 ### What happens before a push
@@ -74,6 +75,6 @@ This uses your account. It keeps the patch in a temporary project and never open
 EVAL_MODEL=gpt-6.3-astra EVAL_EFFORT=medium npm run stress
 ```
 
-Read the [analysis](docs/evaluations.md) and [time, quality and token tables](docs/measurements.md).
+See the [stage defaults](docs/models.md) and [quality, time and token tables](docs/model-results.md) for five GPT-6.1 to 6.3 models. The [first study](docs/evaluations.md) covers earlier models and prompt changes.
 The [frontend benchmark](evals/frontend) includes React Hook Form, generated clients, Storybook and route-level mutation tests.
 The [demo project](https://github.com/mikhailbartashevich/harness-react-rtkq) includes a runnable `harness verify UI-42` example.

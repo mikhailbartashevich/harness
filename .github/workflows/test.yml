@@ -57,4 +57,5 @@ jobs:
       - run: npm run generate --prefix evals/frontend
       - run: node_modules/.bin/tsc -p evals/frontend
       - run: STORYBOOK_BROWSER=chrome node evals/frontend/checks/calibrate.ts
-      - run: npm run report && git diff --exit-code docs/measurements.md
+      - run: STORYBOOK_BROWSER=chrome node evals/stages/score.ts --calibrate
+      - run: npm run report && git diff --exit-code docs/measurements.md docs/model-results.md

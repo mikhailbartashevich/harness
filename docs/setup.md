@@ -40,7 +40,7 @@ If local edits exist, leave them alone. Delivery isolates the task automatically
 ## Optional integrations
 
 - If no reviewer is configured, ask **Which review package should I install?
-  You can skip it.** Follow [review package instructions](review.md).
+  You can also use built-in Codex review or skip it.** Follow [review package instructions](review.md).
 - On a laptop, inspect the active Coder deployment. Ask **Is Coder available
   now, or should we set it up later?** only if this is unclear. Use
   `coder login URL` when needed. Discover the workspace and project path.

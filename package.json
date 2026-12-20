@@ -11,7 +11,8 @@
     "check": "npm run typecheck && npm run lint && npm test",
     "eval": "node --experimental-strip-types scripts/evaluate.ts",
     "stress": "npm run build && node --experimental-strip-types scripts/workload.ts",
-    "report": "node --experimental-strip-types scripts/report.ts && oxfmt --write docs/measurements.md"
+    "report": "node --experimental-strip-types scripts/report.ts && node --experimental-strip-types scripts/route-report.ts && oxfmt --write docs/measurements.md docs/model-results.md",
+    "pilot": "npm run build && node --experimental-strip-types scripts/route-pilot.ts"
   },
   "dependencies": {
     "commander": "14.0.3",

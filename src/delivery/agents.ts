@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
+import { profiles, modelArgs, type Stage, work } from "../models.js";
 import { git, job, readJson, save, text, write } from "../runtime.js";
 
 const rules = `Write concise ASD-STE100 English. Follow repo rules, CI and templates.
@@ -11,33 +12,47 @@ duplicate reads, progress narration and full logs. Use rg or ast-grep for gaps.
 Make the smallest complete change. Load a skill only if it improves this task.`;
 
 const field = z.string();
-export const plan = z.strictObject({ issue: field, acceptance: field, plan: field, branch: field });
+export const plan = z.strictObject({
+  issue: field,
+  acceptance: field,
+  plan: field,
+  branch: field,
+  work,
+  newTests: z.boolean(),
+});
 export const patch = z.strictObject({ commit: field, lesson: field });
 export const change = patch.extend({ title: field, body: field });
-export const initial = change.extend(plan.shape);
 export type Plan = z.infer<typeof plan>;
 export type Change = z.infer<typeof change>;
 const verdict = z.strictObject({ verdict: z.enum(["PASS", "FIX"]), findings: field });
 
 export class AgentSession {
   private sequence = 0;
-  private usage: { agent: string; usage: unknown }[] = [];
+  private usage: { agent: string; usage: unknown; stage?: Stage }[] = [];
+  private readonly models = profiles();
   constructor(readonly logs: string) {}
   path(label: string) {
     return join(this.logs, `${String(++this.sequence).padStart(2, "0")}-${label}`);
   }
-  private record(agent: string, usage: unknown) {
+  private record(agent: string, usage: unknown, stage?: Stage) {
     if (!usage) return;
-    this.usage.push({ agent, usage });
+    this.usage.push({ agent, usage, ...(stage ? { stage, ...this.models[stage] } : {}) });
     save(join(this.logs, "usage.json"), this.usage);
   }
-  async codex<S extends z.ZodObject>(prompt: string, schema: S): Promise<z.output<S>> {
+  async codex<S extends z.ZodObject>(
+    stage: Stage,
+    prompt: string,
+    schema: S,
+  ): Promise<z.output<S>> {
+    const profile = this.models[stage];
+    console.log(`Codex ${stage} · ${profile.model} ${profile.effort}`);
     const result = this.path("result.json"),
       spec = this.path("schema.json");
     const response = schema.extend({ blocker: field });
     save(spec, z.toJSONSchema(response));
     const args = [
       "exec",
+      ...modelArgs(profile),
       "--json",
       "--ephemeral",
       "-c",
@@ -45,7 +60,7 @@ export class AgentSession {
       "-c",
       "mcp_servers.github.enabled=false",
       "-s",
-      !("commit" in schema.shape) ? "read-only" : "workspace-write",
+      stage === "analysis" || stage === "review" ? "read-only" : "workspace-write",
       "-c",
       'approval_policy="never"',
       "-c",
@@ -57,8 +72,9 @@ export class AgentSession {
       "-o",
       result,
     ];
-    if (!("issue" in schema.shape))
-      args.push("-c", "mcp_servers.linear.enabled=false", "-c", "mcp_servers.figma.enabled=false");
+    if (stage !== "analysis") args.push("-c", "mcp_servers.linear.enabled=false");
+    if (stage !== "analysis" && stage !== "design" && stage !== "legacy")
+      args.push("-c", "mcp_servers.figma.enabled=false");
     const run = await job(
       "codex",
       [...args, "-"],
@@ -69,23 +85,26 @@ export class AgentSession {
     for (const line of run.stdout.split("\n").filter(Boolean)) {
       const event = JSON.parse(line);
       if (event.type === "turn.completed")
-        this.record("commit" in schema.shape ? "codex" : "analysis", event.usage);
+        this.record(
+          stage === "analysis" || stage === "review" ? stage : "codex",
+          event.usage,
+          stage,
+        );
       if (event.type === "error") write(this.path("error.log"), String(event.message));
     }
     if (run.failed || !existsSync(result)) throw Error(`Codex failed. Inspect ${this.logs}`);
     const { blocker, ...data } = response.parse(readJson(result));
     if (String(blocker).trim()) throw Error(String(blocker));
     for (const [key, value] of Object.entries(data))
-      if (key !== "lesson" && typeof value === "string" && !value.trim())
+      if (key !== "lesson" && key !== "findings" && typeof value === "string" && !value.trim())
         throw Error(`Incomplete response: ${key}`);
     return schema.parse(data);
   }
-  async review(instructions: string, task: Plan, criteria: string) {
+  async review(instructions: string | undefined, task: Plan, criteria: string) {
     const diff = git("diff", "--cached", "--no-ext-diff", "-U2", "--");
     if (diff.length > 250000) throw Error("Review diff too large. Split this task.");
-    const prompt = `${rules}
-Independently review this staged patch using this review package:
-${text(instructions)}
+    const prompt = `Independently review this staged patch using this review package:
+${instructions ? text(instructions) : "Only flag concrete defects. Check stale results, focus, isolation, lost updates and rollback after refresh."}
 Check acceptance, correctness, regressions, repository rules and tests.
 Return verdict PASS or FIX. For FIX, give actionable findings with paths and lines.
 Task: ${JSON.stringify(task)}
@@ -93,6 +112,12 @@ ${criteria}
 Identify uncovered requirements, weakened assertions and tests that would pass with broken behavior.
 Patch follows:
 ${diff}`;
+    if (!instructions) {
+      const report = await this.codex("review", prompt, verdict);
+      if (report.verdict === "FIX" && !report.findings.trim())
+        throw Error("Missing review findings");
+      return report.verdict === "PASS" ? "" : "Review failed\n" + report.findings;
+    }
     const result = await job(
       "claude",
       [
@@ -108,7 +133,7 @@ ${diff}`;
         "--json-schema",
         JSON.stringify(z.toJSONSchema(verdict)),
       ],
-      prompt,
+      `${rules}\n${prompt}`,
     );
     write(this.path("review.json"), result.stdout);
     if (result.failed) throw Error(`Reviewer failed: ${result.stderr.slice(-800)}`);

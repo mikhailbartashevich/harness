@@ -8,12 +8,17 @@ const root = import.meta.dirname;
 const tasks = ["design", "legacy", "form", "search", "save", "route", "story", "contrast"];
 const selected = process.argv.slice(2);
 const models = process.env.EVAL_MATRIX?.split(",") ?? [];
+const trial = z.coerce
+  .number()
+  .int()
+  .positive()
+  .parse(process.env.EVAL_TRIAL ?? 1);
 if (!models.length || [...selected].some((t) => !tasks.includes(t)))
   throw Error("Set EVAL_MATRIX=model:effort and select known tasks");
 const read = (path: string) => readFileSync(join(root, path), "utf8");
 const source = z.strictObject({ source: z.string() });
 async function generate(model: string, effort: string, task: string) {
-  const key = [model, effort, task].join(".");
+  const key = [model, effort, ...(trial > 1 ? ["r" + trial] : []), task].join(".");
   if (!/^[a-z0-9.-]+$/.test(key) || !model || !effort) throw Error("Expected model:effort");
   const out = join(root, "artifacts", key);
   if (existsSync(join(out, "solution.tsx"))) return;
@@ -75,6 +80,7 @@ ${context}`;
       model,
       effort,
       task,
+      trial,
       ms: Math.round(result.durationMs),
       input: usage.input_tokens,
       cached: usage.cached_input_tokens ?? 0,
@@ -102,4 +108,16 @@ async function worker() {
     }
   }
 }
-await Promise.all([worker(), worker()]);
+await Promise.all(
+  Array.from(
+    {
+      length: z.coerce
+        .number()
+        .int()
+        .min(1)
+        .max(10)
+        .parse(process.env.EVAL_WORKERS ?? 2),
+    },
+    worker,
+  ),
+);

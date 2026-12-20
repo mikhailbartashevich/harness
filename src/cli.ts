@@ -3,6 +3,7 @@ import { join, resolve } from "node:path";
 import { Command, Option } from "commander";
 import { execa } from "execa";
 import { z } from "zod";
+import { models, modelArgs, profiles } from "./models.js";
 import { verify } from "./delivery/acceptance.js";
 import { connect, remote } from "./delivery/coder.js";
 import { Delivery } from "./delivery/pipeline.js";
@@ -48,6 +49,7 @@ cli
     await execa(
       "codex",
       [
+        ...modelArgs(profiles().setup),
         "Read docs/setup.md. Inspect, install and verify everything you can. Ask only for missing choices or sign-in.",
       ],
       {
@@ -58,6 +60,11 @@ cli
     );
   });
 cli.command("doctor").description("Inspect tools and sign-in state").action(doctor);
+cli
+  .command("models [stage] [model] [effort]")
+  .description("Show or override Codex profiles for this machine")
+  .option("--reset", "Restore the measured default for one stage")
+  .action((stage, model, effort, opts) => models(stage, model, effort, opts.reset));
 cli
   .command("verify <issue>")
   .description("Run checks and verify every mapped criterion")
@@ -71,8 +78,16 @@ cli
   .description("Select a review package")
   .addOption(new Option("--instructions <file>").conflicts(["command", "off"]))
   .addOption(new Option("--command <args...>").conflicts("off"))
-  .option("--off")
-  .action((opts: { instructions?: string; command?: string[]; off?: boolean }) => {
+  .addOption(new Option("--off").conflicts("codex"))
+  .addOption(
+    new Option("--codex", "Use the built-in read-only reviewer").conflicts([
+      "instructions",
+      "command",
+      "off",
+    ]),
+  )
+  .action((opts: { instructions?: string; command?: string[]; off?: boolean; codex?: boolean }) => {
+    if (opts.codex) return updateConfig({ review: { codex: true } });
     if (opts.off) return updateConfig({ review: undefined });
     if (opts.instructions) {
       const path = resolve(opts.instructions.replace(/^~\//, `${home}/`));

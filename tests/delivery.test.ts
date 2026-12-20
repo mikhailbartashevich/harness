@@ -28,8 +28,10 @@ beforeEach(() => {
 const fs=require("node:fs");
 const flag=name=>process.argv[process.argv.indexOf(name)+1];
 const fields=JSON.parse(fs.readFileSync(flag("--output-schema"))).required;
-const result={scope:{onlyFiles:[process.env.ONLY_FILE||"code.ts"],restrictions:"Only code.ts"},criteria:[{id:"AC-1",kind:"vitest",name:"handles retry",expect:"Keep the edit"}],blocker:"",issue:"ENG-12",branch:"codex/eng-12",acceptance:"Test",plan:"Fix",title:"Fix",body:"Fix ENG-12",lesson:"Use the fixture",commit:"Fix bug"};
-if(fields.includes("commit")) fs.appendFileSync("code.ts","// edit\\n");
+const result={work:process.env.WORK||"general",newTests:process.env.ADD_TESTS==="1",verdict:"PASS",findings:"",scope:{onlyFiles:process.env.ADD_TESTS&&!process.env.ONLY_FILE ? [] : [process.env.ONLY_FILE||"code.ts"],restrictions:"Only code.ts"},criteria:[{id:"AC-1",kind:"vitest",name:"handles retry",expect:"Keep the edit"}],blocker:"",issue:"ENG-12",branch:"codex/eng-12",acceptance:"Test",plan:"Fix",title:"Fix",body:"Fix ENG-12",lesson:"Use the fixture",commit:"Fix bug"};
+const stage=fields.includes("verdict")?"review":!fields.includes("commit")?"analysis":process.env.ADD_TESTS&&fs.existsSync("code.ts")?"tests":"implementation";
+fs.appendFileSync("../agents",JSON.stringify({stage,model:flag("-m"),sandbox:flag("-s"),effort:process.argv.find(s=>s.startsWith("model_reasoning_effort="))})+"\\n");
+if(fields.includes("commit")) fs.appendFileSync(stage==="tests"?(process.env.TEST_PATH||"code.test.ts"):"code.ts","// edit\\n");
 else if(flag("-s")!=="read-only") process.exit(1);
 fs.writeFileSync(flag("-o"),JSON.stringify(Object.fromEntries(fields.map(k=>[k,result[k]]))));
 console.log(JSON.stringify({type:"turn.completed",usage:{input_tokens:130}}));
@@ -230,4 +232,89 @@ it("rejects edits outside the frozen ticket scope before running project checks"
   expect(probe(cli, ["run", issue]).stderr).toContain("Local checks failed");
   expect(existsSync("../calls")).toBe(false);
   expect(published()).toBe("");
+});
+
+it("keeps a cache failure on the logic route through escalation", () => {
+  vi.stubEnv("WORK", "logic");
+  vi.stubEnv("FAIL_GATE", "lint");
+  output(cli, ["models", "logicRepair", "retry-cache", "medium"]);
+  output(cli, ["models", "logicEscalation", "last-cache", "high"]);
+  expect(probe(cli, ["run", issue]).failed).toBe(true);
+  expect(
+    agents()
+      .slice(2)
+      .map((row) => row.model),
+  ).toEqual(["retry-cache", "last-cache"]);
+  expect(published()).toBe("");
+});
+it("respects file limits even when the planner asks for a test worker", () => {
+  vi.stubEnv("ONLY_FILE", "code.ts");
+  vi.stubEnv("ADD_TESTS", "1");
+  run("--local");
+  expect(agents().map((a) => a.stage)).toEqual(["analysis", "implementation"]);
+});
+function agents() {
+  return text("../agents")
+    .trim()
+    .split("\n")
+    .map((line) => JSON.parse(line));
+}
+it("routes planning, code, tests and optional Codex review with isolated permissions", () => {
+  vi.stubEnv("WORK", "form");
+  vi.stubEnv("ADD_TESTS", "1");
+  output(cli, ["review", "--codex"]);
+  for (const name of ["analysis", "form", "tests", "review"])
+    output(cli, ["models", name, "fixture-" + name, "high"]);
+  const result = run("--local");
+  const logs = result.split("\n")[0].slice("Run log: ".length);
+  const rows = JSON.parse(text(join(logs, "usage.json")));
+  expect(rows.map((row: { stage: string }) => row.stage)).toEqual([
+    "analysis",
+    "form",
+    "tests",
+    "review",
+  ]);
+  expect(agents().map(({ model, effort, sandbox }) => [model, effort, sandbox])).toEqual(
+    ["analysis", "form", "tests", "review"].map((stage, i) => [
+      "fixture-" + stage,
+      'model_reasoning_effort="high"',
+      i === 0 || i === 3 ? "read-only" : "workspace-write",
+    ]),
+  );
+  expect(git("diff", "--cached", "--name-only").split("\n").sort()).toEqual([
+    "code.test.ts",
+    "code.ts",
+  ]);
+  expect(published()).toBe("");
+}, 15000);
+it("rejects production edits by the dedicated test worker", () => {
+  vi.stubEnv("ADD_TESTS", "1");
+  vi.stubEnv("TEST_PATH", "src.ts");
+  expect(probe(cli, ["run", issue]).stderr).toContain("test-only patch");
+  expect(published()).toBe("");
+});
+it("uses the test profile once for a test-only request", () => {
+  vi.stubEnv("WORK", "tests");
+  output(cli, ["models", "tests", "fixture-tests", "low"]);
+  run("--local");
+  expect(agents()).toHaveLength(2);
+  expect(agents()[1].model).toBe("fixture-tests");
+});
+it("uses repair on the second attempt and escalation on the third", () => {
+  vi.stubEnv("FAIL_GATE", "lint");
+  output(cli, ["models", "repair", "first-repair", "medium"]);
+  output(cli, ["models", "escalation", "second-repair", "high"]);
+  expect(probe(cli, ["run", issue]).failed).toBe(true);
+  expect(
+    agents()
+      .slice(2)
+      .map((row) => row.model),
+  ).toEqual(["first-repair", "second-repair"]);
+  expect(published()).toBe("");
+});
+it("starts a CI repair with the repair profile and preserves the plan", async () => {
+  output(cli, ["models", "repair", "ci-fix", "high"]);
+  await deliver((i) => (i < 4 ? ["FAILURE"] : ["SUCCESS"]));
+  expect(agents().filter((a) => a.stage === "analysis")).toHaveLength(1);
+  expect(agents().at(-1).model).toBe("ci-fix");
 });

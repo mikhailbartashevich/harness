@@ -3,6 +3,7 @@ import { existsSync, lstatSync, mkdtempSync, readFileSync, rmSync } from "node:f
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { z } from "zod";
+import { modelArgs, profiles } from "../models.js";
 import {
   argv,
   checked,
@@ -139,7 +140,12 @@ export async function askSetup(
     const spec = join(dir, "schema.json"),
       result = join(dir, "result.json");
     save(spec, schema);
-    await checked("codex", [...setupArgs(spec, result), "-"], prompt, 300);
+    await checked(
+      "codex",
+      [...setupArgs(spec, result), ...modelArgs(profiles().setup), "-"],
+      prompt,
+      300,
+    );
     const answer = validate(readJson(result));
     if (!answer) throw Error("Setup agent could not identify safe project commands");
     save(cache, answer);

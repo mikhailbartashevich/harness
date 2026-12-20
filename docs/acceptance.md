@@ -4,7 +4,7 @@
 
 ## How a ticket becomes a check
 
-1. Harness reads a repository checklist at `.harness/acceptance/ENG-123.json` when one exists. On a supported Vitest project without a checklist, a read-only Codex call extracts observable requirements from Linear before implementation. This adds one model call. The same plan survives retries.
+1. A read-only [planning call](models.md) reads Linear and chooses the implementation profile. It uses `.harness/acceptance/ENG-123.json` if present. On supported Vitest projects without a checklist, the same call extracts observable requirements. The same plan survives retries.
 2. Each item gets an ID, an expected outcome and a named proof. The worker can add the planned tests. The optional reviewer sees the plan and looks for omissions, weakened assertions and false positives.
 3. Harness runs the repository checks on the staged patch. It reads a report only if its own command succeeded and the file changed during that command. It rejects duplicate evidence, skipped cases, partial names, missing results, invalid JSON and changes to the checklist.
 4. Missing automated proof goes back to the worker before a push. There are up to three implementation attempts. Manual items and an absent plan remain explicit in a draft. The reviewer is optional.

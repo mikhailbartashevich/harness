@@ -1,4 +1,6 @@
-# Which model to use for React delivery
+# First React delivery study
+
+See [current routing](models.md) and [repeat measurements](model-results.md). This page describes the earlier runner and its original sample.
 
 20 December 2026 · macOS arm64 · Node 26.15.1 · Codex CLI 0.172.0 · React 19.3.1 · TypeScript 7.0.2
 
@@ -6,7 +8,7 @@
 
 ## Recommendation
 
-Start with **GPT-6.2 Astra medium** for bounded frontend work and **GPT-6.2 Sol medium** with independent regression checks for concurrent cache updates. Sol passed all seven frontend tasks and the stronger route follow-up. It passed both original RTK trials but missed the refresh case in a later trial with separate planning. Harness respects the user's configured model.
+Start with **GPT-6.2 Astra medium** for bounded frontend work and **GPT-6.2 Sol medium** with independent regression checks for concurrent cache updates. Sol passed all seven frontend tasks and the stronger route follow-up. It passed both original RTK trials but missed the refresh case in a later trial with separate planning. The current runner selects explicit stage profiles.
 
 | Work                               | First profile to try | Evidence                                                                                                | What to keep in CI                                                                                   |
 | ---------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
@@ -60,7 +62,7 @@ The [development trials](../evals/acceptance.json) used 6.2 Sol medium. They are
 
 The first trial exposed an argument handling bug in the local CLI adapter. In the next trial a short plan lost the restriction on test edits. A third forwarded a read-only planning constraint into implementation. Harness now separates ticket restrictions from planning instructions and checks an explicit file list against the staged diff. These failures are included in the raw data.
 
-The next patch changed only the two allowed files and passed all 63 public cases and all 384 overlap cases. It still lost the fresh response. Harness matched **7 of 12** planned outcomes and listed five for manual review. This run took 110.6 s with 49,817 uncached input tokens and 4,544 output tokens. The planning call accounted for 23,222 uncached input tokens. A trusted reusable checklist avoids that call.
+The next patch changed only the two allowed files and passed all 63 public cases and all 384 overlap cases. It still lost the fresh response. Harness matched **7 of 12** planned outcomes and listed five for manual review. This run took 110.6 s with 49,817 uncached input tokens and 4,544 output tokens. The planning call accounted for 23,222 uncached input tokens. The current runner reads a trusted checklist during planning.
 
 Use `EVAL_ENFORCE=1 EVAL_MODEL=gpt-6.2-sol EVAL_EFFORT=medium npm run stress` to run the external suite as a command reviewer before accepting a patch. A failure returns a short description to the worker. Once used for feedback, the checks measure repair ability and cease to be blind holdouts.
 
