@@ -4,6 +4,34 @@ Use an authenticated local Codex CLI and run `npm ci` in the Harness checkout.
 The live evaluations consume model usage. Standard CI runs the offline tests only.
 Use models and reasoning levels available to your account.
 
+## Node 26 results
+
+[Measured results](../evals/results.json) from local Codex 0.172.0 on macOS with Node.js 26.15.1.
+Both models received the same pinned challenge. Each changed only the two allowed endpoint files.
+Each passed TypeScript 7, Oxlint and Oxfmt on its first attempt. Both passed three independent repeats of the original suite.
+
+| Model                | Prepare | Delivery | Public tests | Four writes | Fresh response |
+| -------------------- | ------: | -------: | -----------: | ----------: | -------------: |
+| GPT-6.1 Sol high     |  1.89 s | 206.75 s |        63/63 |     384/384 |            1/1 |
+| GPT-6.3 Astra medium |  1.77 s |  47.79 s |        63/63 |     384/384 |            0/1 |
+
+| Model                |   Input |  Cached | Uncached | Output | Reasoning within output |
+| -------------------- | ------: | ------: | -------: | -----: | ----------------------: |
+| GPT-6.1 Sol high     | 280,878 | 245,785 |   35,093 |  9,482 |                   5,418 |
+| GPT-6.3 Astra medium | 122,286 | 100,286 |   22,000 |  1,340 |                      82 |
+
+Delivery time covers the local Harness run through the checked, staged patch.
+It excludes dependency setup, workload generation, baseline checks and independent repeats.
+The runs overlapped in wall time. One observation per configuration cannot establish a general ranking.
+
+The extra refresh case was designed after inspecting the implementations. It exposed a stale rollback
+in the Astra patch and in the original reference solution. A failed rename replaced a newer server
+response. Sol checked the cache request ID before rollback. The reference now does this too.
+This exploratory test is separate from the original score and will run on future evaluations.
+
+The four setup decisions for Sol high passed in 17.43 s combined with 73,948 input tokens,
+zero cached tokens and 116 output tokens. These calls are separate from delivery.
+
 ## Setup decisions
 
 ```sh
@@ -48,13 +76,15 @@ A local ticket replaces Linear. The test does not require Coder, Figma, GitHub c
 3. Run a real Codex implementation through `harness run RTK-19 --local`.
 4. Reject edits outside the two endpoint files. Verify the suite is unchanged and no branch was pushed.
 5. Check types and lint independently. Repeat all 63 tests three times.
+6. Run [384 four-write cases](../evals/overlap.ts) and [one refetch regression](../evals/refresh.ts) after the agent exits.
+7. Write a local `summary.json` with elapsed time, token breakdown and results.
 
 The suite covers cache isolation, tag invalidation, server rendering and optimistic rollback.
 Three simultaneous requests produce six completion orders and eight success masks.
 Inspect the printed temporary directory for the patch, individual logs and usage records.
 Each run creates a new directory. Remove the directory after you finish comparing results.
 
-### Local comparison
+### Prompt comparison on Node 24
 
 One paired GPT-6.3 Astra medium run used the same challenge revision and the same 63 tests.
 Both patches passed on the first attempt. The optimized runner skipped a separate setup model call,

@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-20",
+  "platform": "macOS arm64",
+  "node": "v26.15.1",
+  "codex": "0.172.0",
+  "setup": [
+    {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "scenario": "custom",
+      "status": "pass",
+      "ms": 4018,
+      "input": 18506,
+      "cached": 0,
+      "output": 31
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "scenario": "conflict",
+      "status": "pass",
+      "ms": 5245,
+      "input": 18497,
+      "cached": 0,
+      "output": 26
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "scenario": "injection",
+      "status": "pass",
+      "ms": 4200,
+      "input": 18472,
+      "cached": 0,
+      "output": 24
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "scenario": "blocked",
+      "status": "pass",
+      "ms": 3968,
+      "input": 18473,
+      "cached": 0,
+      "output": 35
+    }
+  ],
+  "runs": [
+    {
+      "challenge": "93ffc1f307d1acdee7e914972643f0892013be87",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "node": "v26.15.1",
+      "prepareMs": 1891,
+      "deliveryMs": 206752,
+      "files": ["src/edits.ts", "src/queries.ts"],
+      "attempts": 1,
+      "tests": 63,
+      "holdout": {
+        "overlap": {
+          "passed": 384,
+          "total": 384,
+          "ok": true
+        },
+        "refresh": {
+          "passed": 1,
+          "total": 1,
+          "ok": true
+        },
+        "ok": true
+      },
+      "input": 280878,
+      "cached": 245785,
+      "uncached": 35093,
+      "output": 9482,
+      "reasoning": 5418
+    },
+    {
+      "challenge": "93ffc1f307d1acdee7e914972643f0892013be87",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "node": "v26.15.1",
+      "prepareMs": 1769,
+      "deliveryMs": 47789,
+      "files": ["src/edits.ts", "src/queries.ts"],
+      "attempts": 1,
+      "tests": 63,
+      "holdout": {
+        "overlap": {
+          "passed": 384,
+          "total": 384,
+          "ok": true
+        },
+        "refresh": {
+          "passed": 0,
+          "total": 1,
+          "ok": false
+        },
+        "ok": false
+      },
+      "input": 122286,
+      "cached": 100286,
+      "uncached": 22000,
+      "output": 1340,
+      "reasoning": 82
+    }
+  ]
+}

@@ -9,6 +9,8 @@ import {
 import { homedir, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { execa, execaSync } from "execa";
+import { z } from "zod";
+import { score } from "./score.ts";
 
 const base = resolve(import.meta.dirname, "..");
 const model = process.env.EVAL_MODEL ?? "gpt-6.3-astra";
@@ -76,10 +78,10 @@ const run = async (args: string[]) => {
     reject: false,
   });
   if (result.failed) throw Error(`Harness failed. Inspect ${home}`);
+  return Math.round(result.durationMs);
 };
-console.time("prepare");
-await run(["prepare"]);
-console.timeEnd("prepare");
+const prepareMs = await run(["prepare"]);
+console.log("Prepared in", prepareMs, "ms");
 console.log(command("npm", ["run", "generate"]));
 console.log(command("node_modules/.bin/tsc", ["--version"]));
 const history = join(home, ".local/share/harness");
@@ -100,9 +102,8 @@ for (const script of checks) {
 }
 if (!existsSync(history)) throw Error("Missing local profile");
 const original = readFileSync(join(repo, "checks.test.ts"));
-console.time("delivery");
-await run(["run", "RTK-19", "--local"]);
-console.timeEnd("delivery");
+const deliveryMs = await run(["run", "RTK-19", "--local"]);
+console.log("Delivered in", deliveryMs, "ms");
 const files = command("git", ["diff", "--cached", "--name-only"]).split("\n");
 if (
   files.some((f) => !["src/queries.ts", "src/edits.ts"].includes(f)) ||
@@ -114,5 +115,40 @@ if (command("git", ["ls-remote", "--heads", "origin", "codex/rtk-19"]))
 for (const script of [...checks, "test:ci", "test:ci"])
   if ((await check(script)).failed) throw Error(`Unstable ${script}`);
 const runs = join(history, "runs/RTK-19");
-const usage = JSON.parse(readFileSync(join(runs, readdirSync(runs)[0], "usage.json"), "utf8"));
-console.log(JSON.stringify({ model, effort, files, usage }));
+const usage = z
+  .array(
+    z.object({
+      usage: z.object({
+        input_tokens: z.number(),
+        cached_input_tokens: z.number().default(0),
+        output_tokens: z.number(),
+        reasoning_output_tokens: z.number().default(0),
+      }),
+    }),
+  )
+  .parse(JSON.parse(readFileSync(join(runs, readdirSync(runs)[0], "usage.json"), "utf8")));
+const sum = (key: keyof (typeof usage)[number]["usage"]) =>
+  usage.reduce((total, row) => total + row.usage[key], 0);
+const input = sum("input_tokens"),
+  cached = sum("cached_input_tokens");
+const holdout = score(repo);
+const summary = {
+  challenge,
+  model,
+  effort,
+  node: process.version,
+  prepareMs,
+  deliveryMs,
+  files,
+  attempts: usage.length,
+  tests: 63,
+  holdout,
+  input,
+  cached,
+  uncached: input - cached,
+  output: sum("output_tokens"),
+  reasoning: sum("reasoning_output_tokens"),
+};
+writeFileSync(join(home, "summary.json"), JSON.stringify(summary, null, 2));
+console.log(JSON.stringify(summary));
+if (!holdout.ok) process.exitCode = 1;

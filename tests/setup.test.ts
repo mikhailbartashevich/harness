@@ -38,7 +38,7 @@ chmod +x "$HOME/.local/bin/node"`,
   );
   for (let i = 0; i < 2; i++) output("bash", ["setup.sh", "--workspace"]);
   expect(text("../installs").trim().split("\n")).toHaveLength(1);
-  expect(text("../installs")).toContain("node@24");
+  expect(text("../installs")).toContain("node@26");
 });
 it("dry run and invalid modes leave no installation", () => {
   const script = join(root, "setup.sh");

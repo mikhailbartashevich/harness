@@ -2,7 +2,7 @@
 
 **Turn a Linear issue into a checked GitHub pull request.** Run Codex on your laptop or hand the same task to a Coder workspace overnight. Add Claude Code or your own reviewer when you need a second pass.
 
-[![Tests](https://github.com/mikhailbartashevich/harness/actions/workflows/test.yml/badge.svg)](https://github.com/mikhailbartashevich/harness/actions/workflows/test.yml) &nbsp; **macOS · Linux** &nbsp; / &nbsp; TypeScript · Node.js 22.13+ or 24+
+[![Tests](https://github.com/mikhailbartashevich/harness/actions/workflows/test.yml/badge.svg)](https://github.com/mikhailbartashevich/harness/actions/workflows/test.yml) &nbsp; **macOS · Linux** &nbsp; / &nbsp; TypeScript 7 · Node.js 26 · Oxlint · Oxfmt
 
 [Installation](docs/installation.md) · [Project rules](docs/project.md) · [Code review](docs/review.md) · [Coder](docs/coder.md) · [Memory](docs/learning.md)
 

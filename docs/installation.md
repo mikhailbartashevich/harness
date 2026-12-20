@@ -14,7 +14,7 @@ request package manager permissions. It installs missing tools. Use
 | Git, GitHub CLI, ast-grep, ripgrep, tmux and Coder CLI                                                                                                                                                                   | Delivery, search and remote execution                                    |
 
 Skill sources use the commit IDs in [config/sources.json](../config/sources.json). System tools
-and CLIs use the package manager's current versions. Setup builds a portable TypeScript CLI with Node.js 22.13+ (22.x) or 24+. Only the external TokenEconomizer hooks need Python 3.10 or later. Setup checks this separately.
+and CLIs use the package manager's current versions. Node.js 26 is the default development target. Setup also reuses compatible Node.js 22.13+ (22.x) and 24+ installations. Only the external TokenEconomizer hooks need Python 3.10 or later. Setup checks this separately.
 
 Follow the [setup guide](setup.md) for sign-in and [review instructions](review.md)
 for private review packages. Run `harness doctor` to inspect the local setup.

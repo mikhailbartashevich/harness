@@ -38,7 +38,7 @@ if ! node_ready; then
     "${elevate[@]}" apt-get update
     "${elevate[@]}" apt-get install -y npm
   fi
-  node_ready || npm install --prefix "$HOME/.local" -g node@24
+  node_ready || npm install --prefix "$HOME/.local" -g node@26
   hash -r
   node_ready
 fi
