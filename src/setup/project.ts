@@ -33,6 +33,7 @@ const scripts = {
   typecheck: ["typecheck", "type-check", "check:types", "tsc", "types:check", "check-types"],
   lint: ["lint", "lint:ci", "lint:check"],
   test: ["test:ci", "test"],
+  storybook: ["test:stories", "test:storybook"],
 };
 export function enter(path?: string): void {
   if (path) process.chdir(path.replace(/^~\//, `${home}/`));

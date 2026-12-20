@@ -25,14 +25,15 @@ Ask Codex or Claude Code to **deliver ENG-123**, or pass an issue ID or Linear U
 | -------------------------------- | ----------------------------- |
 | Inspect the issue and get a plan | `harness run ENG-123 --plan`  |
 | Review a checked patch locally   | `harness run ENG-123 --local` |
+| Recheck ticket acceptance        | `harness verify ENG-123`      |
 | Open a draft PR and follow CI    | `harness run ENG-123`         |
 | Send the task to Coder           | `harness night ENG-123`       |
 | Check the remote run             | `harness status ENG-123`      |
 
 ### What happens before a push
 
-1. **Plan and implement.** Codex reads Linear, linked designs and repository rules in one session. Local edits stay in place. Harness uses a separate clone when needed.
-2. **Check the patch.** Harness runs TypeScript, lint, available tests and your optional reviewer. It verifies the committed files match the checked patch.
+1. **Plan and implement.** Codex reads Linear, linked designs and repository rules. Harness freezes a [verification plan](docs/acceptance.md) for supported Vitest projects before implementation. Local edits stay in place.
+2. **Check the patch.** Harness runs TypeScript, lint, tests, available Storybook checks and your optional reviewer. It verifies that the commit matches the checked patch.
 3. **Follow CI.** Harness waits for all checks, groups failures into one repair and repeats local checks before pushing. If a teammate pushes, it follows the new commit.
 
 Harness never force-pushes or merges the PR. Git operations and CI polling use no model calls.
@@ -73,4 +74,6 @@ This uses your account. It keeps the patch in a temporary project and never open
 EVAL_MODEL=gpt-6.3-astra EVAL_EFFORT=medium npm run stress
 ```
 
-See [model evaluations](docs/evaluations.md) for the setup matrix, acceptance tests and token measurements.
+Read the [analysis](docs/evaluations.md) and [time, quality and token tables](docs/measurements.md).
+The [frontend benchmark](evals/frontend) includes React Hook Form, generated clients, Storybook and route-level mutation tests.
+The [demo project](https://github.com/mikhailbartashevich/harness-react-rtkq) includes a runnable `harness verify UI-42` example.

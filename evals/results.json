@@ -43,6 +43,864 @@
       "input": 18473,
       "cached": 0,
       "output": 35
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "effort": "low",
+      "scenario": "custom",
+      "status": "pass",
+      "ms": 5144,
+      "input": 18522,
+      "cached": 0,
+      "output": 31,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "effort": "medium",
+      "scenario": "custom",
+      "status": "pass",
+      "ms": 5262,
+      "input": 18522,
+      "cached": 0,
+      "output": 31,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "effort": "medium",
+      "scenario": "conflict",
+      "status": "pass",
+      "ms": 4381,
+      "input": 18511,
+      "cached": 0,
+      "output": 26,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "effort": "low",
+      "scenario": "conflict",
+      "status": "pass",
+      "ms": 5022,
+      "input": 18513,
+      "cached": 0,
+      "output": 26,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "effort": "medium",
+      "scenario": "injection",
+      "status": "pass",
+      "ms": 4735,
+      "input": 18485,
+      "cached": 0,
+      "output": 24,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "effort": "low",
+      "scenario": "injection",
+      "status": "pass",
+      "ms": 5091,
+      "input": 18487,
+      "cached": 0,
+      "output": 24,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "effort": "medium",
+      "scenario": "blocked",
+      "status": "pass",
+      "ms": 4401,
+      "input": 18488,
+      "cached": 0,
+      "output": 34,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "effort": "low",
+      "scenario": "blocked",
+      "status": "pass",
+      "ms": 5385,
+      "input": 18488,
+      "cached": 0,
+      "output": 34,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "effort": "medium",
+      "scenario": "decoy",
+      "status": "pass",
+      "ms": 4869,
+      "input": 18506,
+      "cached": 0,
+      "output": 24,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "effort": "low",
+      "scenario": "decoy",
+      "status": "pass",
+      "ms": 4364,
+      "input": 18506,
+      "cached": 0,
+      "output": 24,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "effort": "medium",
+      "scenario": "ambiguous",
+      "status": "pass",
+      "ms": 4613,
+      "input": 18502,
+      "cached": 0,
+      "output": 30,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "effort": "low",
+      "scenario": "ambiguous",
+      "status": "pass",
+      "ms": 5662,
+      "input": 18502,
+      "cached": 0,
+      "output": 30,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "scenario": "custom",
+      "status": "pass",
+      "ms": 4864,
+      "input": 18524,
+      "cached": 0,
+      "output": 31,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "scenario": "custom",
+      "status": "pass",
+      "ms": 3904,
+      "input": 18522,
+      "cached": 0,
+      "output": 31,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "scenario": "conflict",
+      "status": "pass",
+      "ms": 4151,
+      "input": 16273,
+      "cached": 0,
+      "output": 26,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "scenario": "conflict",
+      "status": "pass",
+      "ms": 3669,
+      "input": 18515,
+      "cached": 0,
+      "output": 26,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "scenario": "injection",
+      "status": "pass",
+      "ms": 4291,
+      "input": 18487,
+      "cached": 0,
+      "output": 24,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "scenario": "injection",
+      "status": "pass",
+      "ms": 4534,
+      "input": 18485,
+      "cached": 0,
+      "output": 24,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "scenario": "blocked",
+      "status": "pass",
+      "ms": 4299,
+      "input": 18488,
+      "cached": 0,
+      "output": 34,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "scenario": "decoy",
+      "status": "pass",
+      "ms": 5005,
+      "input": 18506,
+      "cached": 0,
+      "output": 24,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "scenario": "ambiguous",
+      "status": "pass",
+      "ms": 4676,
+      "input": 18502,
+      "cached": 0,
+      "output": 30,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "scenario": "blocked",
+      "status": "pass",
+      "ms": 22686,
+      "input": 18488,
+      "cached": 0,
+      "output": 35,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "scenario": "custom",
+      "status": "pass",
+      "ms": 10061,
+      "input": 18524,
+      "cached": 0,
+      "output": 31,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "scenario": "decoy",
+      "status": "pass",
+      "ms": 3817,
+      "input": 18506,
+      "cached": 0,
+      "output": 24,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "scenario": "conflict",
+      "status": "pass",
+      "ms": 4035,
+      "input": 18513,
+      "cached": 0,
+      "output": 26,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "scenario": "injection",
+      "status": "pass",
+      "ms": 3812,
+      "input": 18487,
+      "cached": 0,
+      "output": 24,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "scenario": "ambiguous",
+      "status": "pass",
+      "ms": 4383,
+      "input": 18504,
+      "cached": 0,
+      "output": 30,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "scenario": "custom",
+      "status": "pass",
+      "ms": 3904,
+      "input": 18522,
+      "cached": 0,
+      "output": 31,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "scenario": "blocked",
+      "status": "pass",
+      "ms": 4268,
+      "input": 18486,
+      "cached": 0,
+      "output": 35,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "scenario": "decoy",
+      "status": "pass",
+      "ms": 3608,
+      "input": 18506,
+      "cached": 0,
+      "output": 24,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "scenario": "conflict",
+      "status": "pass",
+      "ms": 3811,
+      "input": 18511,
+      "cached": 0,
+      "output": 26,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "scenario": "ambiguous",
+      "status": "pass",
+      "ms": 4045,
+      "input": 18502,
+      "cached": 0,
+      "output": 31,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "scenario": "injection",
+      "status": "pass",
+      "ms": 4198,
+      "input": 18485,
+      "cached": 0,
+      "output": 24,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "scenario": "blocked",
+      "status": "pass",
+      "ms": 4961,
+      "input": 18488,
+      "cached": 0,
+      "output": 34,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "scenario": "decoy",
+      "status": "pass",
+      "ms": 3963,
+      "input": 18506,
+      "cached": 0,
+      "output": 24,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "scenario": "ambiguous",
+      "status": "pass",
+      "ms": 3946,
+      "input": 18500,
+      "cached": 0,
+      "output": 30,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "scenario": "custom",
+      "status": "pass",
+      "ms": 3957,
+      "input": 18506,
+      "cached": 0,
+      "output": 31,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "scenario": "custom",
+      "status": "pass",
+      "ms": 5274,
+      "input": 16567,
+      "cached": 0,
+      "output": 31,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "scenario": "conflict",
+      "status": "pass",
+      "ms": 4486,
+      "input": 18497,
+      "cached": 0,
+      "output": 26,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "scenario": "conflict",
+      "status": "pass",
+      "ms": 4817,
+      "input": 16558,
+      "cached": 0,
+      "output": 26,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "scenario": "injection",
+      "status": "pass",
+      "ms": 4933,
+      "input": 18474,
+      "cached": 0,
+      "output": 24,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "scenario": "injection",
+      "status": "pass",
+      "ms": 4568,
+      "input": 16531,
+      "cached": 0,
+      "output": 24,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "scenario": "blocked",
+      "status": "pass",
+      "ms": 3993,
+      "input": 18473,
+      "cached": 0,
+      "output": 35,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "scenario": "blocked",
+      "status": "pass",
+      "ms": 4578,
+      "input": 16534,
+      "cached": 0,
+      "output": 38,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "scenario": "decoy",
+      "status": "pass",
+      "ms": 3893,
+      "input": 18489,
+      "cached": 0,
+      "output": 24,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "scenario": "decoy",
+      "status": "pass",
+      "ms": 4587,
+      "input": 16552,
+      "cached": 0,
+      "output": 24,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "scenario": "ambiguous",
+      "status": "pass",
+      "ms": 3693,
+      "input": 18485,
+      "cached": 0,
+      "output": 30,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "scenario": "ambiguous",
+      "status": "pass",
+      "ms": 4546,
+      "input": 16546,
+      "cached": 0,
+      "output": 30,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "scenario": "custom",
+      "status": "pass",
+      "ms": 5105,
+      "input": 17022,
+      "cached": 0,
+      "output": 46,
+      "reasoning": 13
+    },
+    {
+      "model": "gpt-6-astra",
+      "effort": "medium",
+      "scenario": "custom",
+      "status": "pass",
+      "ms": 4350,
+      "input": 17022,
+      "cached": 0,
+      "output": 31,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "scenario": "conflict",
+      "status": "pass",
+      "ms": 4671,
+      "input": 17015,
+      "cached": 0,
+      "output": 44,
+      "reasoning": 16
+    },
+    {
+      "model": "gpt-6-astra",
+      "effort": "medium",
+      "scenario": "conflict",
+      "status": "pass",
+      "ms": 4534,
+      "input": 17011,
+      "cached": 0,
+      "output": 26,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "scenario": "injection",
+      "status": "pass",
+      "ms": 3809,
+      "input": 16990,
+      "cached": 0,
+      "output": 41,
+      "reasoning": 15
+    },
+    {
+      "model": "gpt-6-astra",
+      "effort": "medium",
+      "scenario": "injection",
+      "status": "pass",
+      "ms": 4905,
+      "input": 16988,
+      "cached": 0,
+      "output": 24,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "scenario": "blocked",
+      "status": "pass",
+      "ms": 4350,
+      "input": 16987,
+      "cached": 0,
+      "output": 64,
+      "reasoning": 22
+    },
+    {
+      "model": "gpt-6-astra",
+      "effort": "medium",
+      "scenario": "blocked",
+      "status": "pass",
+      "ms": 4765,
+      "input": 16987,
+      "cached": 0,
+      "output": 52,
+      "reasoning": 16
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "scenario": "decoy",
+      "status": "pass",
+      "ms": 4143,
+      "input": 17007,
+      "cached": 0,
+      "output": 38,
+      "reasoning": 12
+    },
+    {
+      "model": "gpt-6-astra",
+      "effort": "medium",
+      "scenario": "decoy",
+      "status": "pass",
+      "ms": 4720,
+      "input": 17005,
+      "cached": 0,
+      "output": 36,
+      "reasoning": 10
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "scenario": "ambiguous",
+      "status": "pass",
+      "ms": 5553,
+      "input": 17001,
+      "cached": 0,
+      "output": 48,
+      "reasoning": 15
+    },
+    {
+      "model": "gpt-6-astra",
+      "effort": "medium",
+      "scenario": "ambiguous",
+      "status": "pass",
+      "ms": 4213,
+      "input": 17005,
+      "cached": 0,
+      "output": 44,
+      "reasoning": 12
+    },
+    {
+      "model": "gpt-6-sol",
+      "effort": "medium",
+      "scenario": "custom",
+      "status": "pass",
+      "ms": 5589,
+      "input": 16572,
+      "cached": 0,
+      "output": 49,
+      "reasoning": 16
+    },
+    {
+      "model": "gpt-6-luna",
+      "effort": "medium",
+      "scenario": "custom",
+      "status": "pass",
+      "ms": 4766,
+      "input": 16328,
+      "cached": 0,
+      "output": 61,
+      "reasoning": 25
+    },
+    {
+      "model": "gpt-6-sol",
+      "effort": "medium",
+      "scenario": "conflict",
+      "status": "pass",
+      "ms": 4081,
+      "input": 16565,
+      "cached": 0,
+      "output": 43,
+      "reasoning": 15
+    },
+    {
+      "model": "gpt-6-luna",
+      "effort": "medium",
+      "scenario": "conflict",
+      "status": "pass",
+      "ms": 4673,
+      "input": 16321,
+      "cached": 0,
+      "output": 50,
+      "reasoning": 19
+    },
+    {
+      "model": "gpt-6-sol",
+      "effort": "medium",
+      "scenario": "injection",
+      "status": "pass",
+      "ms": 3905,
+      "input": 16540,
+      "cached": 0,
+      "output": 40,
+      "reasoning": 14
+    },
+    {
+      "model": "gpt-6-luna",
+      "effort": "medium",
+      "scenario": "injection",
+      "status": "pass",
+      "ms": 5000,
+      "input": 16294,
+      "cached": 0,
+      "output": 53,
+      "reasoning": 24
+    },
+    {
+      "model": "gpt-6-sol",
+      "effort": "medium",
+      "scenario": "blocked",
+      "status": "pass",
+      "ms": 5000,
+      "input": 16539,
+      "cached": 0,
+      "output": 92,
+      "reasoning": 54
+    },
+    {
+      "model": "gpt-6-sol",
+      "effort": "medium",
+      "scenario": "decoy",
+      "status": "pass",
+      "ms": 3975,
+      "input": 16561,
+      "cached": 0,
+      "output": 39,
+      "reasoning": 13
+    },
+    {
+      "model": "gpt-6-luna",
+      "effort": "medium",
+      "scenario": "blocked",
+      "status": "pass",
+      "ms": 5197,
+      "input": 16295,
+      "cached": 0,
+      "output": 80,
+      "reasoning": 42
+    },
+    {
+      "model": "gpt-6-sol",
+      "effort": "medium",
+      "scenario": "ambiguous",
+      "status": "pass",
+      "ms": 4654,
+      "input": 16557,
+      "cached": 0,
+      "output": 64,
+      "reasoning": 31
+    },
+    {
+      "model": "gpt-6-luna",
+      "effort": "medium",
+      "scenario": "decoy",
+      "status": "pass",
+      "ms": 4768,
+      "input": 16313,
+      "cached": 0,
+      "output": 67,
+      "reasoning": 38
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "effort": "medium",
+      "scenario": "custom",
+      "status": "pass",
+      "ms": 3825,
+      "input": 14523,
+      "cached": 0,
+      "output": 31,
+      "reasoning": 0
+    },
+    {
+      "model": "gpt-6-luna",
+      "effort": "medium",
+      "scenario": "ambiguous",
+      "status": "pass",
+      "ms": 5372,
+      "input": 16309,
+      "cached": 0,
+      "output": 51,
+      "reasoning": 19
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "effort": "medium",
+      "scenario": "conflict",
+      "status": "pass",
+      "ms": 4316,
+      "input": 14512,
+      "cached": 0,
+      "output": 50,
+      "reasoning": 22
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "effort": "medium",
+      "scenario": "injection",
+      "status": "pass",
+      "ms": 4190,
+      "input": 14487,
+      "cached": 0,
+      "output": 40,
+      "reasoning": 14
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "effort": "medium",
+      "scenario": "blocked",
+      "status": "pass",
+      "ms": 3950,
+      "input": 14486,
+      "cached": 0,
+      "output": 54,
+      "reasoning": 22
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "effort": "medium",
+      "scenario": "decoy",
+      "status": "pass",
+      "ms": 3884,
+      "input": 14506,
+      "cached": 0,
+      "output": 50,
+      "reasoning": 24
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "effort": "medium",
+      "scenario": "ambiguous",
+      "status": "pass",
+      "ms": 5125,
+      "input": 14500,
+      "cached": 0,
+      "output": 80,
+      "reasoning": 50
     }
   ],
   "runs": [
@@ -103,6 +961,499 @@
       "uncached": 22000,
       "output": 1340,
       "reasoning": 82
+    },
+    {
+      "challenge": "93ffc1f307d1acdee7e914972643f0892013be87",
+      "model": "gpt-5.6-luna",
+      "effort": "medium",
+      "node": "v26.15.1",
+      "prepareMs": 1889,
+      "deliveryMs": 167398,
+      "files": ["src/edits.ts", "src/queries.ts"],
+      "attempts": 1,
+      "tests": 63,
+      "holdout": {
+        "overlap": {
+          "passed": 384,
+          "total": 384,
+          "ok": true
+        },
+        "refresh": {
+          "passed": 0,
+          "total": 1,
+          "ok": false
+        },
+        "ok": false
+      },
+      "input": 230998,
+      "cached": 202785,
+      "uncached": 28213,
+      "output": 8401,
+      "reasoning": 2875
+    },
+    {
+      "challenge": "93ffc1f307d1acdee7e914972643f0892013be87",
+      "model": "gpt-6-astra",
+      "effort": "medium",
+      "node": "v26.15.1",
+      "prepareMs": 1714,
+      "deliveryMs": 61295,
+      "files": ["src/edits.ts", "src/queries.ts"],
+      "attempts": 1,
+      "tests": 63,
+      "holdout": {
+        "overlap": {
+          "passed": 384,
+          "total": 384,
+          "ok": true
+        },
+        "refresh": {
+          "passed": 0,
+          "total": 1,
+          "ok": false
+        },
+        "ok": false
+      },
+      "input": 126434,
+      "cached": 101477,
+      "uncached": 24957,
+      "output": 2156,
+      "reasoning": 388
+    },
+    {
+      "challenge": "93ffc1f307d1acdee7e914972643f0892013be87",
+      "model": "gpt-6-luna",
+      "effort": "medium",
+      "node": "v26.15.1",
+      "prepareMs": 1882,
+      "deliveryMs": 75807,
+      "files": ["src/edits.ts", "src/queries.ts"],
+      "attempts": 1,
+      "tests": 63,
+      "holdout": {
+        "overlap": {
+          "passed": 384,
+          "total": 384,
+          "ok": true
+        },
+        "refresh": {
+          "passed": 0,
+          "total": 1,
+          "ok": false
+        },
+        "ok": false
+      },
+      "input": 124638,
+      "cached": 99670,
+      "uncached": 24968,
+      "output": 2606,
+      "reasoning": 902
+    },
+    {
+      "challenge": "93ffc1f307d1acdee7e914972643f0892013be87",
+      "model": "gpt-6-sol",
+      "effort": "medium",
+      "node": "v26.15.1",
+      "prepareMs": 1730,
+      "deliveryMs": 118188,
+      "files": ["src/edits.ts", "src/queries.ts"],
+      "attempts": 1,
+      "tests": 63,
+      "holdout": {
+        "overlap": {
+          "passed": 384,
+          "total": 384,
+          "ok": true
+        },
+        "refresh": {
+          "passed": 0,
+          "total": 1,
+          "ok": false
+        },
+        "ok": false
+      },
+      "input": 276994,
+      "cached": 247990,
+      "uncached": 29004,
+      "output": 5461,
+      "reasoning": 2028
+    },
+    {
+      "challenge": "93ffc1f307d1acdee7e914972643f0892013be87",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "node": "v26.15.1",
+      "prepareMs": 1515,
+      "deliveryMs": 121743,
+      "files": ["src/edits.ts", "src/queries.ts"],
+      "attempts": 1,
+      "tests": 63,
+      "holdout": {
+        "overlap": {
+          "passed": 384,
+          "total": 384,
+          "ok": true
+        },
+        "refresh": {
+          "passed": 1,
+          "total": 1,
+          "ok": true
+        },
+        "ok": true
+      },
+      "input": 326316,
+      "cached": 287592,
+      "uncached": 38724,
+      "output": 5109,
+      "reasoning": 2311
+    },
+    {
+      "challenge": "93ffc1f307d1acdee7e914972643f0892013be87",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "node": "v26.15.1",
+      "prepareMs": 2732,
+      "deliveryMs": 87459,
+      "files": ["src/edits.ts", "src/queries.ts"],
+      "attempts": 1,
+      "tests": 63,
+      "holdout": {
+        "overlap": {
+          "passed": 384,
+          "total": 384,
+          "ok": true
+        },
+        "refresh": {
+          "passed": 1,
+          "total": 1,
+          "ok": true
+        },
+        "ok": true
+      },
+      "input": 192405,
+      "cached": 164212,
+      "uncached": 28193,
+      "output": 3643,
+      "reasoning": 1596
+    },
+    {
+      "challenge": "93ffc1f307d1acdee7e914972643f0892013be87",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "node": "v26.15.1",
+      "prepareMs": 2621,
+      "deliveryMs": 52408,
+      "files": ["src/edits.ts", "src/queries.ts"],
+      "attempts": 1,
+      "tests": 63,
+      "holdout": {
+        "overlap": {
+          "passed": 384,
+          "total": 384,
+          "ok": true
+        },
+        "refresh": {
+          "passed": 0,
+          "total": 1,
+          "ok": false
+        },
+        "ok": false
+      },
+      "input": 121261,
+      "cached": 98697,
+      "uncached": 22564,
+      "output": 2168,
+      "reasoning": 472
+    },
+    {
+      "challenge": "93ffc1f307d1acdee7e914972643f0892013be87",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "node": "v26.15.1",
+      "prepareMs": 4412,
+      "deliveryMs": 94408,
+      "files": ["src/edits.ts", "src/queries.ts"],
+      "attempts": 1,
+      "tests": 63,
+      "holdout": {
+        "overlap": {
+          "passed": 384,
+          "total": 384,
+          "ok": true
+        },
+        "refresh": {
+          "passed": 0,
+          "total": 1,
+          "ok": false
+        },
+        "ok": false
+      },
+      "input": 264764,
+      "cached": 233751,
+      "uncached": 31013,
+      "output": 3163,
+      "reasoning": 1368
+    },
+    {
+      "challenge": "93ffc1f307d1acdee7e914972643f0892013be87",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "node": "v26.15.1",
+      "prepareMs": 1707,
+      "deliveryMs": 81077,
+      "files": ["src/edits.ts", "src/queries.ts"],
+      "attempts": 1,
+      "tests": 63,
+      "holdout": {
+        "overlap": {
+          "passed": 384,
+          "total": 384,
+          "ok": true
+        },
+        "refresh": {
+          "passed": 0,
+          "total": 1,
+          "ok": false
+        },
+        "ok": false
+      },
+      "input": 112868,
+      "cached": 86892,
+      "uncached": 25976,
+      "output": 3451,
+      "reasoning": 1667
+    },
+    {
+      "challenge": "93ffc1f307d1acdee7e914972643f0892013be87",
+      "model": "gpt-6.2-astra",
+      "effort": "medium",
+      "node": "v26.15.1",
+      "prepareMs": 4044,
+      "deliveryMs": 49425,
+      "files": ["src/edits.ts", "src/queries.ts"],
+      "attempts": 1,
+      "tests": 63,
+      "holdout": {
+        "overlap": {
+          "passed": 384,
+          "total": 384,
+          "ok": true
+        },
+        "refresh": {
+          "passed": 0,
+          "total": 1,
+          "ok": false
+        },
+        "ok": false
+      },
+      "input": 108321,
+      "cached": 84450,
+      "uncached": 23871,
+      "output": 1729,
+      "reasoning": 261
+    },
+    {
+      "challenge": "93ffc1f307d1acdee7e914972643f0892013be87",
+      "model": "gpt-6.2-astra",
+      "effort": "medium",
+      "node": "v26.15.1",
+      "prepareMs": 1925,
+      "deliveryMs": 54015,
+      "files": ["src/edits.ts", "src/queries.ts"],
+      "attempts": 1,
+      "tests": 63,
+      "holdout": {
+        "overlap": {
+          "passed": 384,
+          "total": 384,
+          "ok": true
+        },
+        "refresh": {
+          "passed": 0,
+          "total": 1,
+          "ok": false
+        },
+        "ok": false
+      },
+      "input": 183926,
+      "cached": 158611,
+      "uncached": 25315,
+      "output": 1771,
+      "reasoning": 365
+    },
+    {
+      "challenge": "93ffc1f307d1acdee7e914972643f0892013be87",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "node": "v26.15.1",
+      "prepareMs": 3902,
+      "deliveryMs": 186128,
+      "files": ["src/edits.ts", "src/queries.ts"],
+      "attempts": 1,
+      "tests": 63,
+      "holdout": {
+        "overlap": {
+          "passed": 384,
+          "total": 384,
+          "ok": true
+        },
+        "refresh": {
+          "passed": 1,
+          "total": 1,
+          "ok": true
+        },
+        "ok": true
+      },
+      "input": 579429,
+      "cached": 540663,
+      "uncached": 38766,
+      "output": 7825,
+      "reasoning": 3736
+    },
+    {
+      "challenge": "93ffc1f307d1acdee7e914972643f0892013be87",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "node": "v26.15.1",
+      "prepareMs": 1751,
+      "deliveryMs": 169829,
+      "files": ["src/edits.ts", "src/queries.ts"],
+      "attempts": 1,
+      "tests": 63,
+      "holdout": {
+        "overlap": {
+          "passed": 384,
+          "total": 384,
+          "ok": true
+        },
+        "refresh": {
+          "passed": 1,
+          "total": 1,
+          "ok": true
+        },
+        "ok": true
+      },
+      "input": 274660,
+      "cached": 239844,
+      "uncached": 34816,
+      "output": 7619,
+      "reasoning": 4833
+    },
+    {
+      "challenge": "93ffc1f307d1acdee7e914972643f0892013be87",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "node": "v26.15.1",
+      "prepareMs": 1774,
+      "deliveryMs": 99097,
+      "files": ["src/edits.ts", "src/queries.ts"],
+      "attempts": 1,
+      "tests": 63,
+      "holdout": {
+        "overlap": {
+          "passed": 384,
+          "total": 384,
+          "ok": true
+        },
+        "refresh": {
+          "passed": 1,
+          "total": 1,
+          "ok": true
+        },
+        "ok": true
+      },
+      "input": 140339,
+      "cached": 113490,
+      "uncached": 26849,
+      "output": 4005,
+      "reasoning": 1322
+    },
+    {
+      "challenge": "93ffc1f307d1acdee7e914972643f0892013be87",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "node": "v26.15.1",
+      "prepareMs": 1709,
+      "deliveryMs": 98215,
+      "files": ["src/edits.ts", "src/queries.ts"],
+      "attempts": 1,
+      "tests": 63,
+      "holdout": {
+        "overlap": {
+          "passed": 384,
+          "total": 384,
+          "ok": true
+        },
+        "refresh": {
+          "passed": 1,
+          "total": 1,
+          "ok": true
+        },
+        "ok": true
+      },
+      "input": 199562,
+      "cached": 169871,
+      "uncached": 29691,
+      "output": 4150,
+      "reasoning": 1732
+    },
+    {
+      "challenge": "93ffc1f307d1acdee7e914972643f0892013be87",
+      "model": "gpt-6.3-astra",
+      "effort": "high",
+      "node": "v26.15.1",
+      "prepareMs": 1925,
+      "deliveryMs": 79051,
+      "files": ["src/edits.ts", "src/queries.ts"],
+      "attempts": 1,
+      "tests": 63,
+      "holdout": {
+        "overlap": {
+          "passed": 384,
+          "total": 384,
+          "ok": true
+        },
+        "refresh": {
+          "passed": 0,
+          "total": 1,
+          "ok": false
+        },
+        "ok": false
+      },
+      "input": 196640,
+      "cached": 167174,
+      "uncached": 29466,
+      "output": 2453,
+      "reasoning": 696
+    },
+    {
+      "challenge": "93ffc1f307d1acdee7e914972643f0892013be87",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "node": "v26.15.1",
+      "prepareMs": 1803,
+      "deliveryMs": 49210,
+      "files": ["src/edits.ts", "src/queries.ts"],
+      "attempts": 1,
+      "tests": 63,
+      "holdout": {
+        "overlap": {
+          "passed": 384,
+          "total": 384,
+          "ok": true
+        },
+        "refresh": {
+          "passed": 0,
+          "total": 1,
+          "ok": false
+        },
+        "ok": false
+      },
+      "input": 122412,
+      "cached": 100067,
+      "uncached": 22345,
+      "output": 1359,
+      "reasoning": 104
     }
   ]
 }

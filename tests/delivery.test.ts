@@ -28,10 +28,10 @@ beforeEach(() => {
 const fs=require("node:fs");
 const flag=name=>process.argv[process.argv.indexOf(name)+1];
 const fields=JSON.parse(fs.readFileSync(flag("--output-schema"))).required;
-const result={blocker:"",issue:"ENG-12",branch:"codex/eng-12",acceptance:"Test",plan:"Fix",title:"Fix",body:"Fix ENG-12",lesson:"Use the fixture",commit:"Fix bug"};
+const result={scope:{onlyFiles:[process.env.ONLY_FILE||"code.ts"],restrictions:"Only code.ts"},criteria:[{id:"AC-1",kind:"vitest",name:"handles retry",expect:"Keep the edit"}],blocker:"",issue:"ENG-12",branch:"codex/eng-12",acceptance:"Test",plan:"Fix",title:"Fix",body:"Fix ENG-12",lesson:"Use the fixture",commit:"Fix bug"};
 if(fields.includes("commit")) fs.appendFileSync("code.ts","// edit\\n");
 else if(flag("-s")!=="read-only") process.exit(1);
-fs.writeFileSync(flag("-o"),JSON.stringify(result,fields));
+fs.writeFileSync(flag("-o"),JSON.stringify(Object.fromEntries(fields.map(k=>[k,result[k]]))));
 console.log(JSON.stringify({type:"turn.completed",usage:{input_tokens:130}}));
 JS`,
   );
@@ -187,4 +187,47 @@ it("retries a transient CI read without replaying a model call or push", async (
   expect(publications).toHaveLength(1);
   expect(row.repairs).toBe(0);
   expect(steps()).toEqual(checks);
+});
+
+it("freezes an agent plan before edits and checks the named result on a fresh run", () => {
+  save("package.json", { scripts: { test: "vitest run" } });
+  save(".harness.json", { checks: { typecheck: ["gate", "typecheck"], lint: ["gate", "lint"] } });
+  git("add", ".");
+  git("commit", "-qm", "use vitest");
+  git("push", "origin", "main");
+  shim(
+    "npm",
+    `if [ "$1" = "--version" ]; then echo 11.0.0; exit; fi
+for arg in "$@"; do case "$arg" in --outputFile.json=*) file="${"${arg#*=}"}";; esac; done
+mkdir -p "$(dirname "$file")"
+echo '{"success":true,"testResults":[{"assertionResults":[{"fullName":"handles retry","status":"passed"}]}]}' > "$file"`,
+  );
+  const result = run("--local");
+  expect(result).toContain("agent plan): 1/1 verified");
+  const logs = result.split("\n")[0].slice("Run log: ".length);
+  expect(JSON.parse(text(join(logs, "usage.json")))).toHaveLength(2);
+  expect(JSON.parse(text(join(logs, "acceptance.json"))).tree).toEqual(git("write-tree"));
+  expect(output(cli, ["verify", issue])).toContain("1/1 verified");
+  expect(published()).toBe("");
+});
+it("withholds a patch when all commands pass but the named test is missing", () => {
+  save(".harness/acceptance/ENG-12.json", [
+    { id: "AC-1", kind: "vitest", name: "missing", expect: "Show success" },
+  ]);
+  git("add", ".");
+  git("commit", "-qm", "require evidence");
+  git("push", "origin", "main");
+  expect(probe(cli, ["run", issue]).stderr).toContain("Local checks failed");
+  expect(published()).toBe("");
+});
+it("rejects edits outside the frozen ticket scope before running project checks", () => {
+  vi.stubEnv("ONLY_FILE", "other.ts");
+  save("package.json", { scripts: { test: "vitest run" } });
+  save(".harness.json", { checks: { typecheck: ["gate", "typecheck"], lint: ["gate", "lint"] } });
+  git("add", ".");
+  git("commit", "-qm", "scope");
+  git("push", "origin", "main");
+  expect(probe(cli, ["run", issue]).stderr).toContain("Local checks failed");
+  expect(existsSync("../calls")).toBe(false);
+  expect(published()).toBe("");
 });

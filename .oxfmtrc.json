@@ -1,1 +1,7 @@
-{}
+{
+  "ignorePatterns": [
+    "evals/frontend/artifacts/**",
+    "evals/frontend/generated/**",
+    "evals/frontend/node_modules/**"
+  ]
+}

@@ -3,6 +3,7 @@ import { join, resolve } from "node:path";
 import { Command, Option } from "commander";
 import { execa } from "execa";
 import { z } from "zod";
+import { verify } from "./delivery/acceptance.js";
 import { connect, remote } from "./delivery/coder.js";
 import { Delivery } from "./delivery/pipeline.js";
 import { assess, Memory, repository } from "./insights/memory.js";
@@ -57,6 +58,10 @@ cli
     );
   });
 cli.command("doctor").description("Inspect tools and sign-in state").action(doctor);
+cli
+  .command("verify <issue>")
+  .description("Run checks and verify every mapped criterion")
+  .action((ticket: string) => verify(issueId(ticket)));
 cli
   .command("prepare [path]")
   .description("Prepare and remember a project")

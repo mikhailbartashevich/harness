@@ -42,8 +42,19 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: mikhailbartashevich/harness-react-rtkq
-          ref: d559511ddc0d7a4fd3cd0ea79f62c24870be50cf
+          ref: 88267069d3026cda3147f5138da452ea08d2a988
           path: reference
           persist-credentials: false
       - run: npm ci --prefix reference --ignore-scripts
+      - run: npm run build
+      - run: ../dist/harness.mjs verify UI-42
+        working-directory: reference
+        env:
+          STORYBOOK_BROWSER: chrome
+          STORYBOOK_DISABLE_TELEMETRY: "1"
       - run: node --experimental-strip-types scripts/score.ts reference
+      - run: npm ci --prefix evals/frontend --ignore-scripts
+      - run: npm run generate --prefix evals/frontend
+      - run: node_modules/.bin/tsc -p evals/frontend
+      - run: STORYBOOK_BROWSER=chrome node evals/frontend/checks/calibrate.ts
+      - run: npm run report && git diff --exit-code docs/measurements.md

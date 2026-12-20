@@ -7,10 +7,11 @@
     "typecheck": "tsc --noEmit",
     "lint": "oxlint --deny-warnings . && oxfmt --check .",
     "format": "oxfmt --write .",
-    "test": "npm run build && vitest run",
+    "test": "npm run build && vitest run --dir tests",
     "check": "npm run typecheck && npm run lint && npm test",
     "eval": "node --experimental-strip-types scripts/evaluate.ts",
-    "stress": "npm run build && node --experimental-strip-types scripts/workload.ts"
+    "stress": "npm run build && node --experimental-strip-types scripts/workload.ts",
+    "report": "node --experimental-strip-types scripts/report.ts && oxfmt --write docs/measurements.md"
   },
   "dependencies": {
     "commander": "14.0.3",

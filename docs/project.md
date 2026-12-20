@@ -37,8 +37,8 @@ checks the project toolchain and installs missing dependencies. Uncommitted
 work stays in place. Harness creates a separate local clone for that run and
 prints its location. It works from the remote base branch.
 
-1. Codex reads Linear, relevant Figma designs and repo rules. It plans and implements in one session.
-2. Harness checks the staged patch, TypeScript, lint and available tests.
+1. Codex reads Linear, relevant Figma designs and repo rules. See [ticket acceptance](acceptance.md) for read-only planning and evidence rules.
+2. Harness checks the staged patch, TypeScript, lint, available tests and `test:stories` or `test:storybook`.
 3. The selected reviewer checks the patch. Without a reviewer, the PR records that review was skipped.
 4. Harness commits the checked tree and pushes once. It uses the project PR template and default branch.
 5. The runner waits for two complete CI snapshots 30 seconds apart. It groups failures into one repair.

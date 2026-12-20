@@ -39,5 +39,11 @@ if (process.argv[1] === import.meta.filename) {
   if (!repo) throw Error("Pass the prepared React challenge checkout.");
   const result = score(repo);
   console.log(result);
+  if (!result.refresh.ok)
+    console.error(
+      "Regression: a failed optimistic rename replaced a newer server response after refetch. Keep the fresh value.",
+    );
+  if (!result.overlap.ok)
+    console.error("Regression: overlapping writes lost the newest surviving title.");
   if (!result.ok) process.exitCode = 1;
 }

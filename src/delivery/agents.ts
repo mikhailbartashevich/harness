@@ -68,17 +68,19 @@ export class AgentSession {
     if (run.stderr) write(this.path("codex.log"), run.stderr);
     for (const line of run.stdout.split("\n").filter(Boolean)) {
       const event = JSON.parse(line);
-      if (event.type === "turn.completed") this.record("codex", event.usage);
+      if (event.type === "turn.completed")
+        this.record("commit" in schema.shape ? "codex" : "analysis", event.usage);
       if (event.type === "error") write(this.path("error.log"), String(event.message));
     }
     if (run.failed || !existsSync(result)) throw Error(`Codex failed. Inspect ${this.logs}`);
     const { blocker, ...data } = response.parse(readJson(result));
     if (String(blocker).trim()) throw Error(String(blocker));
     for (const [key, value] of Object.entries(data))
-      if (key !== "lesson" && !String(value).trim()) throw Error(`Incomplete response: ${key}`);
+      if (key !== "lesson" && typeof value === "string" && !value.trim())
+        throw Error(`Incomplete response: ${key}`);
     return schema.parse(data);
   }
-  async review(instructions: string, task: Plan) {
+  async review(instructions: string, task: Plan, criteria: string) {
     const diff = git("diff", "--cached", "--no-ext-diff", "-U2", "--");
     if (diff.length > 250000) throw Error("Review diff too large. Split this task.");
     const prompt = `${rules}
@@ -87,6 +89,8 @@ ${text(instructions)}
 Check acceptance, correctness, regressions, repository rules and tests.
 Return verdict PASS or FIX. For FIX, give actionable findings with paths and lines.
 Task: ${JSON.stringify(task)}
+${criteria}
+Identify uncovered requirements, weakened assertions and tests that would pass with broken behavior.
 Patch follows:
 ${diff}`;
     const result = await job(

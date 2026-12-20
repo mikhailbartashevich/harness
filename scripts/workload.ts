@@ -62,7 +62,7 @@ const {spawnSync}=require("node:child_process");
 const prompt=require("node:fs").readFileSync(0,"utf8");
 const env=process.env;
 const args=process.argv.slice(2,-1);
-for(let i=args.length-1;i>0;i--)if(args[i].startsWith("mcp_servers."))args.splice(i-1,2);
+for(let i=args.length-1;i>0;i--)if(args[i].startsWith("mcp_servers.")){args.splice(i-1,2);i--;}
 const input=prompt.replace(/Read RTK-19 via Linear MCP.*$/m,()=>${JSON.stringify(ticket)});
 const result=spawnSync(env.EVAL_CODEX,[...args,"--ignore-user-config","-m",env.EVAL_MODEL,"-c",'model_reasoning_effort="'+env.EVAL_EFFORT+'"',"-"],{input,stdio:["pipe","inherit","inherit"],env:{...env,PATH:env.EVAL_PATH}});
 process.exit(result.status??1);
@@ -102,6 +102,9 @@ for (const script of checks) {
 }
 if (!existsSync(history)) throw Error("Missing local profile");
 const original = readFileSync(join(repo, "checks.test.ts"));
+const enforce = process.env.EVAL_ENFORCE === "1";
+if (enforce)
+  await run(["review", "--command", process.execPath, join(base, "scripts/score.ts"), "."]);
 const deliveryMs = await run(["run", "RTK-19", "--local"]);
 console.log("Delivered in", deliveryMs, "ms");
 const files = command("git", ["diff", "--cached", "--name-only"]).split("\n");
@@ -118,6 +121,7 @@ const runs = join(history, "runs/RTK-19");
 const usage = z
   .array(
     z.object({
+      agent: z.string(),
       usage: z.object({
         input_tokens: z.number(),
         cached_input_tokens: z.number().default(0),
@@ -140,7 +144,9 @@ const summary = {
   prepareMs,
   deliveryMs,
   files,
-  attempts: usage.length,
+  attempts: usage.filter((r) => r.agent === "codex").length,
+  analysisCalls: usage.filter((r) => r.agent === "analysis").length,
+  enforce,
   tests: 63,
   holdout,
   input,

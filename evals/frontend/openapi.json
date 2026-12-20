@@ -1,0 +1,76 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Directory", "version": "1.0.0" },
+  "paths": {
+    "/members": {
+      "get": {
+        "operationId": "searchMembers",
+        "parameters": [
+          { "in": "query", "name": "q", "required": true, "schema": { "type": "string" } },
+          { "in": "query", "name": "cursor", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Page",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Page" } } }
+          },
+          "default": { "$ref": "#/components/responses/Failure" }
+        }
+      }
+    },
+    "/members/{id}": {
+      "patch": {
+        "operationId": "updateMember",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Update" } } }
+        },
+        "responses": {
+          "200": {
+            "description": "Member",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Member" } }
+            }
+          },
+          "default": { "$ref": "#/components/responses/Failure" }
+        }
+      }
+    }
+  },
+  "components": {
+    "responses": {
+      "Failure": {
+        "description": "Failure",
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } } }
+      }
+    },
+    "schemas": {
+      "Problem": {
+        "type": "object",
+        "required": ["message"],
+        "properties": { "message": { "type": "string" } }
+      },
+      "Member": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": { "id": { "type": "string" }, "name": { "type": "string" } }
+      },
+      "Update": {
+        "type": "object",
+        "required": ["name"],
+        "properties": { "name": { "type": "string" } }
+      },
+      "Page": {
+        "type": "object",
+        "required": ["items"],
+        "properties": {
+          "items": { "type": "array", "items": { "$ref": "#/components/schemas/Member" } },
+          "next": { "type": "string" }
+        }
+      }
+    }
+  }
+}

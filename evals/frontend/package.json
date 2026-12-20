@@ -1,0 +1,32 @@
+{
+  "name": "harness-frontend-evals",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "swagger-typescript-api generate -p openapi.json -o generated -n Api.ts --no-format"
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "2.16.0",
+    "@types/pngjs": "6.0.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "pixelmatch": "8.0.0",
+    "playwright": "1.66.1",
+    "pngjs": "7.0.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "7.94.0",
+    "react-redux": "9.3.2",
+    "react-router-dom": "7.18.8",
+    "swagger-typescript-api": "13.15.0"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.15",
+    "jsdom": "31.3.0",
+    "msw": "2.15.0",
+    "vitest": "4.1.12"
+  }
+}

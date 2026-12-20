@@ -1,0 +1,168 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "date": "2026-12-20",
+  "pilot": [
+    {
+      "reason": "The benchmark CLI adapter failed before implementation.",
+      "usage": [
+        {
+          "agent": "analysis",
+          "input": 61446,
+          "cached": 38087,
+          "output": 2335,
+          "reasoning": 314
+        }
+      ]
+    },
+    {
+      "reason": "The worker added tests outside the permitted two files.",
+      "criteria": 10,
+      "verified": 7,
+      "usage": [
+        {
+          "agent": "analysis",
+          "input": 61287,
+          "cached": 38156,
+          "output": 1416,
+          "reasoning": 222
+        },
+        {
+          "agent": "codex",
+          "input": 227941,
+          "cached": 197486,
+          "output": 4319,
+          "reasoning": 1895
+        }
+      ]
+    },
+    {
+      "reason": "The worker interpreted a planner-only read restriction as a ticket constraint.",
+      "usage": [
+        {
+          "agent": "analysis",
+          "input": 63224,
+          "cached": 38485,
+          "output": 1648,
+          "reasoning": 458
+        },
+        {
+          "agent": "codex",
+          "input": 63393,
+          "cached": 39724,
+          "output": 396,
+          "reasoning": 32
+        }
+      ]
+    },
+    {
+      "reason": "The independent refetch check failed after delivery.",
+      "criteria": 12,
+      "verified": 7,
+      "usage": [
+        {
+          "agent": "analysis",
+          "input": 61737,
+          "cached": 38515,
+          "output": 1823,
+          "reasoning": 494
+        },
+        {
+          "agent": "codex",
+          "input": 141942,
+          "cached": 115347,
+          "output": 2721,
+          "reasoning": 1226
+        }
+      ],
+      "measurement": {
+        "challenge": "93ffc1f307d1acdee7e914972643f0892013be87",
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "node": "v26.15.1",
+        "prepareMs": 787,
+        "deliveryMs": 110565,
+        "files": ["src/edits.ts", "src/queries.ts"],
+        "attempts": 1,
+        "analysisCalls": 1,
+        "tests": 63,
+        "holdout": {
+          "overlap": {
+            "passed": 384,
+            "total": 384,
+            "ok": true
+          },
+          "refresh": {
+            "passed": 0,
+            "total": 1,
+            "ok": false
+          },
+          "ok": false
+        },
+        "input": 203679,
+        "cached": 153862,
+        "uncached": 49817,
+        "output": 4544,
+        "reasoning": 1720
+      }
+    }
+  ],
+  "enforced": {
+    "criteria": 12,
+    "verified": 8,
+    "usage": [
+      {
+        "agent": "analysis",
+        "input": 61814,
+        "cached": 38522,
+        "output": 1716,
+        "reasoning": 390
+      },
+      {
+        "agent": "codex",
+        "input": 263393,
+        "cached": 232223,
+        "output": 4081,
+        "reasoning": 1677
+      },
+      {
+        "agent": "codex",
+        "input": 248610,
+        "cached": 215421,
+        "output": 4771,
+        "reasoning": 1933
+      }
+    ],
+    "measurement": {
+      "challenge": "93ffc1f307d1acdee7e914972643f0892013be87",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "node": "v26.15.1",
+      "prepareMs": 843,
+      "deliveryMs": 254805,
+      "files": ["src/edits.ts", "src/queries.ts"],
+      "attempts": 2,
+      "analysisCalls": 1,
+      "enforce": true,
+      "tests": 63,
+      "holdout": {
+        "overlap": {
+          "passed": 384,
+          "total": 384,
+          "ok": true
+        },
+        "refresh": {
+          "passed": 1,
+          "total": 1,
+          "ok": true
+        },
+        "ok": true
+      },
+      "input": 573817,
+      "cached": 486166,
+      "uncached": 87651,
+      "output": 10568,
+      "reasoning": 4000
+    }
+  }
+}
