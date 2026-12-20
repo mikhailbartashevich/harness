@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Install the CLI first. Use an interactive agent for machine-specific choices.
 set -euo pipefail
+export HARNESS_START_DIR="$PWD"
 cd "$(dirname "$0")"
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
 mode=${1:-interactive}
@@ -8,7 +9,7 @@ case "$mode" in
   --dry-run)
     echo "Install missing prerequisites, Codex CLI, Claude Code, gh, ast-grep, rg, tmux and Coder CLI."
     echo "Install pinned skills and TokenEconomizer, configure Linear, Figma and read-only GitHub MCP."
-    echo "Start Codex for sign-in, optional review package and Coder setup. No changes made."
+    echo "Install a standalone copy, configure PATH and weekly reports, then start the setup agent. No changes made."
     exit ;;
   --non-interactive|--workspace|interactive) ;;
   *) echo "Usage: ./setup.sh [--dry-run|--non-interactive|--workspace]" >&2; exit 2 ;;
@@ -24,6 +25,15 @@ download_run() {
   bash "$script" "$@"
   unlink "$script"
 }
+recover_setup() {
+  local status=$?
+  trap - ERR
+  if [[ $mode == interactive && -t 0 ]] && has codex; then
+    exec codex "Setup failed. Read SETUP.md. Inspect the machine, resolve the first failed prerequisite, rerun ./setup.sh --non-interactive and finish the interview. Never print secrets."
+  fi
+  exit "$status"
+}
+trap recover_setup ERR
 mkdir -p "$HOME/.local/bin"
 case "$(uname -s)" in
   Darwin)
@@ -53,16 +63,15 @@ case "$(uname -s)" in
 esac
 # Bash may still resolve the system Node after a user-local install.
 hash -r
-python_ok || { echo "Install Python 3.11+ and retry." >&2; exit 1; }
-node_ok || { echo "Install Node 22+ and retry." >&2; exit 1; }
+python_ok || { echo "Python 3.11+ unavailable." >&2; false; }
+node_ok || { echo "Node 22+ unavailable." >&2; false; }
 for spec in codex:@openai/codex claude:@anthropic-ai/claude-code ast-grep:@ast-grep/cli; do
   has "${spec%%:*}" || npm install --prefix "$HOME/.local" -g "${spec#*:}"
 done
 if [[ $mode != --workspace ]] && ! has coder; then
   download_run https://coder.com/install.sh --method=standalone --prefix="$HOME/.local"
 fi
-python3 install.py
-echo 'Use export PATH="$HOME/.local/bin:/opt/homebrew/bin:$PATH" if your shell cannot find harness.'
+python3 -B install.py
 if [[ $mode == interactive ]]; then
   exec "$HOME/.local/bin/harness" configure
 fi

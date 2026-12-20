@@ -68,7 +68,13 @@ def git(*args):
 
 def child_env():
     env = os.environ.copy()
-    env.update(CI="true", GIT_TERMINAL_PROMPT="0", TE_TOOLPRUNE="off")
+    env.update(
+        CI="true",
+        GIT_TERMINAL_PROMPT="0",
+        TE_TOOLPRUNE="off",
+        COREPACK_ENABLE_AUTO_PIN="0",
+        COREPACK_ENABLE_DOWNLOAD_PROMPT="0",
+    )
     for key in ("GH_TOKEN", "GITHUB_TOKEN", "CODER_SESSION_TOKEN", "LINEAR_API_KEY"):
         env.pop(key, None)
     return env

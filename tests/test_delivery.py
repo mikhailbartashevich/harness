@@ -13,7 +13,8 @@ from unittest.mock import patch
 import ci
 import pipeline
 from common import Stop, git, issue_id
-from pipeline import Delivery, commands
+from pipeline import Delivery
+from project import commands
 from remote import FILES, archive, remote
 
 
@@ -177,6 +178,10 @@ class GitFlow(unittest.TestCase):
         )
         self.deliver(lambda _: self.info(next(polls)))
         self.assertEqual(self.edits, 2)
+        outcome = json.loads(self.delivery.outcome.path.read_text())
+        self.assertEqual(outcome["status"], "green")
+        self.assertEqual(outcome["repairs"], 1)
+        self.assertIn("ci", outcome["seconds"])
         self.assertEqual(len(self.publish), 1)
         self.assertIn("skipped", self.publish[0][-1])
         self.assertEqual(self.calls.read_text().splitlines(), list(self.steps) * 2)
@@ -214,9 +219,16 @@ class GitFlow(unittest.TestCase):
         self.assertEqual(ci.fetch_head(self.branch), git("rev-parse", "HEAD"))
         self.assertEqual(self.edits, 3)
 
+    def test_retry_after_setup_interruption(self):
+        with patch("project.prepare", side_effect=Stop("Registry login needed")), self.assertRaises(Stop):
+            self.deliver([], local=True)
+        self.assertEqual(git("branch", "--show-current"), self.branch)
+        self.deliver([], local=True)
+        self.assertEqual(git("diff", "--cached", "--name-only"), "code.ts")
+
     def test_failed_checks_never_push(self):
         self.steps["lint"] = ["false"]
-        with patch("pipeline.commands", return_value=self.steps), self.assertRaises(Stop):
+        with patch("project.commands", return_value=self.steps), self.assertRaises(Stop):
             self.deliver([])
         self.assertEqual(self.publish, [])
         self.assertEqual(git("ls-remote", "--heads", "origin", self.branch), "")
@@ -270,9 +282,12 @@ class GitFlow(unittest.TestCase):
             commands({})
         Path("package.json").write_text(json.dumps({"scripts": {"type-check": "tsc", "lint": "eslint"}}))
         self.assertEqual(commands({})["typecheck"], ["npm", "run", "type-check"])
-        with self.assertRaises(Stop):
-            self.deliver([])
-        self.assertEqual(git("branch", "--show-current"), "main")
+        initial = Path.cwd()
+        self.deliver([], local=True)
+        self.assertNotEqual(initial, Path.cwd())
+        self.assertEqual(git("diff", "--cached", "--name-only"), "code.ts")
+        self.assertEqual(git("-C", str(initial), "branch", "--show-current"), "main")
+        self.assertEqual(git("-C", str(initial), "status", "--porcelain"), "?? package.json")
 
 
 if __name__ == "__main__":

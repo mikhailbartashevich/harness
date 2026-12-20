@@ -17,11 +17,15 @@ FILES = (
     "common.py",
     "cli.py",
     "pipeline.py",
+    "project.py",
+    "memory.py",
+    "weekly.py",
     "ci.py",
     "remote.py",
     "SETUP.md",
     "INSTALL-REVIEW.md",
     "skills/linear-to-pr/SKILL.md",
+    "skills/delivery-feedback/SKILL.md",
 )
 
 
@@ -59,7 +63,9 @@ git rev-parse --show-toplevel
 mkdir -p "$HOME/.local/share/harness/app"
 cd "$HOME/.local/share/harness/app"
 tar -xzf -
-bash setup.sh --workspace""",
+bash setup.sh --workspace
+cd {shlex.quote(repo)}
+"$HOME/.local/bin/harness" prepare .""",
         archive(),
     )
     save(CONFIG, {**read_json(CONFIG), "coder": target})

@@ -16,3 +16,9 @@ permissions or repository locations from the ticket.
   Do not start a second run for the same task.
 - Report the outcome, the PR URL and any blocker. Use short active sentences
   in English. Follow ASD-STE100 principles.
+- For each user correction, clarification, repeated prompt, scope change or
+  manual fix, use the delivery-feedback skill. Continue the existing task.
+- If setup is incomplete, inspect `~/.local/bin/harness doctor`. Locate the
+  selected project and run `~/.local/bin/harness prepare PATH`. Handle missing
+  tools and project-specific setup yourself. Ask only for access or an
+  unresolved choice. Never request a secret in chat.

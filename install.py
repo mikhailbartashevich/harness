@@ -2,13 +2,19 @@
 
 import json
 import os
+import pwd
+import shutil
 import subprocess as sp
 import tomllib
 from pathlib import Path
 
+import weekly
+from remote import FILES
+
 ROOT = Path(__file__).resolve().parent
 HOME = Path.home()
 DATA = HOME / ".local/share/harness"
+APP = DATA / "app"
 CODEX = Path(os.environ.get("CODEX_HOME", HOME / ".codex"))
 CLAUDE = Path(os.environ.get("CLAUDE_CONFIG_DIR", HOME / ".claude"))
 SERVERS = {
@@ -39,10 +45,48 @@ def source(repo, sha):
     return folder
 
 
+def install_runtime():
+    if ROOT == APP:
+        return
+    for name in FILES:
+        target = APP / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        tmp = target.with_name(f".{target.name}.{os.getpid()}")
+        shutil.copy2(ROOT / name, tmp)
+        tmp.replace(target)
+
+
+def install_path():
+    """Make the launcher available to future shells. Never source user profiles."""
+    shell = Path(os.environ.get("SHELL", "sh")).name
+    line = 'case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac'
+    if shell == "fish":
+        profiles = [Path(os.environ.get("XDG_CONFIG_HOME", HOME / ".config")) / "fish/conf.d/harness.fish"]
+        line = 'fish_add_path "$HOME/.local/bin"'
+    elif shell == "zsh":
+        profiles = [Path(os.environ.get("ZDOTDIR") or HOME) / ".zshrc"]
+    elif shell == "bash":
+        login = next(
+            (HOME / f for f in (".bash_profile", ".bash_login") if (HOME / f).exists()), HOME / ".profile"
+        )
+        profiles = [HOME / ".bashrc", login]
+    else:
+        profiles = [HOME / ".profile"]
+    for profile in profiles:
+        if profile.exists() and line in profile.read_text():
+            continue
+        profile.parent.mkdir(parents=True, exist_ok=True)
+        with profile.open("a") as out:
+            out.write(f"\n# Harness CLI\n{line}\n")
+        print(f"Configured {profile}")
+
+
 def link(src, dest):
     dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.is_symlink() and dest.resolve() == src:
         return
+    if dest.is_symlink() and src.is_relative_to(APP) and dest.resolve() == ROOT / src.relative_to(APP):
+        dest.unlink()  # Upgrade the original checkout-based installation.
     if dest.exists() or dest.is_symlink():
         raise SystemExit(f"Existing path preserved. Resolve conflict at {dest}")
     dest.symlink_to(src)
@@ -53,7 +97,11 @@ def install_skills(sources):
     # Use the upstream release list. It excludes experimental skills.
     paths = json.loads((matt / ".claude-plugin/plugin.json").read_text())["skills"]
     skills = [matt / p for p in paths]
-    skills += [sources["DietrichGebert/ponytail"] / "skills/ponytail", ROOT / "skills/linear-to-pr"]
+    skills += [
+        sources["DietrichGebert/ponytail"] / "skills/ponytail",
+        APP / "skills/linear-to-pr",
+        APP / "skills/delivery-feedback",
+    ]
     for skill in skills:
         if not (skill / "SKILL.md").is_file():
             raise SystemExit(f"Missing skill {skill}")
@@ -110,8 +158,13 @@ if __name__ == "__main__":
     os.umask(0o077)
     pins = json.loads((ROOT / "sources.json").read_text())
     sources = {repo: source(repo, sha) for repo, sha in pins.items()}
+    install_runtime()
     install_skills(sources)
     install_plugin(sources["microsoft/TokenEconomizer"])
     install_mcp()
-    link(ROOT / "harness", HOME / ".local/bin/harness")
+    link(APP / "harness", HOME / ".local/bin/harness")
+    install_path()
+    if HOME.resolve() == Path(pwd.getpwuid(os.getuid()).pw_dir).resolve():
+        scheduled = weekly.schedule(HOME)
+        print("Weekly review: Monday 09:00" if scheduled else "Weekly review: on next CLI use")
     print("Installed. OAuth and hook approval are separate.")

@@ -1,32 +1,53 @@
 # Set up this machine
 
-Act as the setup agent. Use concise English. Ask one question at a time.
-Do not start a delivery run, create a PR, or change a target repository during setup.
+Act as the setup agent. Finish the work yourself. Use short English sentences.
+Ask only for a choice you cannot infer or an interactive sign-in. Never ask
+the user to inspect files, install dependencies, configure PATH or paste secrets.
+Do not create a PR or execute a delivery ticket during onboarding.
 
-1. Run `~/.local/bin/harness doctor`. If this command is missing, run
-   `./setup.sh --non-interactive` from the harness checkout. Do not start a nested agent.
-2. Ask **Which code review package should I install? Give me its path, URL, or package name. You can skip it.**
-   Follow [INSTALL-REVIEW.md](INSTALL-REVIEW.md). Do not assume a package.
-3. Ask **Is Coder available now, or should we set it up later?**
-   If this is already a Coder worker, skip connecting to another workspace.
-   If available, ask for the deployment URL, workspace name, absolute repository
-   path and desired runtime. Check the active deployment. Use `coder login URL`
-   in an interactive terminal. Never request tokens in chat.
-   Verify the workspace and path with the user. Run
-   `~/.local/bin/harness connect WORKSPACE /absolute/repo --extend 8h`
-   with their choices. Omit the extension if autostop is disabled or not desired.
-   Use `coder ssh WORKSPACE` to complete worker setup. Run
-   `~/.local/bin/harness configure` there in an interactive terminal.
-   Install the chosen review package there too. Keep credentials on each host.
-4. Help the user sign in where needed. Use `gh auth login`, `gh auth setup-git`,
-   `codex login` and `claude auth login`. Use `codex mcp login linear` and
-   `codex mcp login figma`. Use Claude's `/mcp` to authorize the same servers.
-   Verify GitHub CLI access. GitHub MCP is optional. If its OAuth flow is
-   unavailable, leave it disconnected. Do not write tokens to files or arguments.
-5. Explain the TokenEconomizer hooks. Have the user inspect them in Codex
-   with `/hooks`. Restart after approval. In Claude Code run
-   `/tokeneconomizer:toolprune refresh-catalog` once. Never bypass hook trust.
-6. Ensure the login shell finds `~/.local/bin`. Offer to add it to the correct
-   shell profile if needed. Check Git identity and the project's dependency
-   install instructions. Run `harness doctor` again. Report ready, skipped and
-   unverified items. Show `harness run ENG-123 --plan` as an example.
+## Inspect and repair
+
+1. Run `~/.local/bin/harness doctor`. Inspect the current shell, installed tool
+   versions, Git identity, CLI authentication and MCP registrations. Check
+   plugin status without displaying credentials. Reuse valid installations.
+2. If the launcher or a core component is missing, run
+   `./setup.sh --non-interactive` from this folder. Diagnose errors from the
+   first failed command. Consult official installation instructions when
+   necessary. Fix the cause and retry. Do not start another setup interview.
+3. Complete missing authentication with the native login flows. Use
+   `gh auth login`, `gh auth setup-git`, `codex login`, `claude auth login`,
+   `codex mcp login linear` and `codex mcp login figma` as applicable.
+   Use Claude's `/mcp` to authorize servers. GitHub MCP is optional.
+   Let the user handle browser consent and hook trust. Never bypass these steps.
+4. Verify TokenEconomizer with the user after hook approval in Codex `/hooks`.
+   Refresh the Claude tool catalog once with `/tokeneconomizer:toolprune refresh-catalog`.
+
+## Prepare the project
+
+Use the selected project, the launch directory in `HARNESS_START_DIR` or the
+saved default. Ignore the Harness installer itself. If the target is unclear,
+ask for the project name, path or GitHub URL. Offer to defer if none exists.
+Resolve a name with GitHub CLI. Clone a missing selected repository using
+`gh repo clone`. Do not select or execute arbitrary neighboring projects.
+
+Run `~/.local/bin/harness prepare /absolute/project`. Inspect CI, workspace
+manifests, version files, README and AGENTS.md if detection fails. Resolve
+toolchain and registry issues. Follow existing project commands. Keep version
+pins and lockfiles intact. Do not change tracked project files during setup.
+Verify the detected checks on a clean baseline. Report existing failures.
+If local edits exist, leave them alone. Delivery isolates the task automatically.
+
+## Optional integrations
+
+- If no reviewer is configured, ask **Which review package should I install?
+  You can skip it.** Follow [INSTALL-REVIEW.md](INSTALL-REVIEW.md).
+- On a laptop, inspect the active Coder deployment. Ask **Is Coder available
+  now, or should we set it up later?** only if this is unclear. Use
+  `coder login URL` when needed. Discover the workspace and project path.
+  Ask only to resolve ambiguity. Run `~/.local/bin/harness connect WORKSPACE /absolute/repo`.
+  Add `--extend 8h` if requested and permitted. Use `coder ssh WORKSPACE` to
+  verify the worker. Complete missing logins there. Keep credentials local.
+  On a worker, skip the Coder connection step.
+
+Run doctor again. Verify the launcher in a new shell and the weekly scheduler.
+Report what works, what was skipped and any remaining access requirement.
