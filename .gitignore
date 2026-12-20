@@ -1,6 +1,6 @@
-__pycache__/
-*.pyc
 .DS_Store
 .env
-.venv/
-.ruff_cache/
+node_modules/
+dist/
+coverage/
+*.sqlite*

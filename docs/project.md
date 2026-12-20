@@ -61,3 +61,10 @@ new head only if the failure persists.
   External tools and plugin calls may bill separately. Keep run logs private.
 
 [Back to Harness](../README.md)
+
+## TypeScript and Oxc
+
+Harness recognizes a single unambiguous `tsc --noEmit -p ...` script even with a custom name.
+When the project declares Oxfmt and provides its local binary, Harness formats staged JavaScript
+and TypeScript changes before checks. It runs the repository lint script when available.
+Otherwise it can use local Oxlint, ESLint or Biome. It adds an Oxfmt check when needed.

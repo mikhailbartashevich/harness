@@ -1,14 +1,1 @@
-#!/usr/bin/env bash
-set -euo pipefail
-
-export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
-
-# Resolve the installed link without changing the caller's working directory.
-launcher=$0
-while [[ -L "$launcher" ]]; do
-  target=$(readlink "$launcher")
-  [[ $target == /* ]] || target="$(dirname "$launcher")/$target"
-  launcher=$target
-done
-root=$(cd "$(dirname "$launcher")" && pwd -P)
-PYTHONPATH="$root/src" exec python3 -BP -m harness "$@"
+dist/harness.mjs

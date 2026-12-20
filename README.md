@@ -2,7 +2,7 @@
 
 **Turn a Linear issue into a checked GitHub pull request.** Run Codex on your laptop or hand the same task to a Coder workspace overnight. Add Claude Code or your own reviewer when you need a second pass.
 
-[![Tests](https://github.com/mikhailbartashevich/harness/actions/workflows/test.yml/badge.svg)](https://github.com/mikhailbartashevich/harness/actions/workflows/test.yml) &nbsp; **macOS · Linux** &nbsp; / &nbsp; Python 3.11+ · Node 22+
+[![Tests](https://github.com/mikhailbartashevich/harness/actions/workflows/test.yml/badge.svg)](https://github.com/mikhailbartashevich/harness/actions/workflows/test.yml) &nbsp; **macOS · Linux** &nbsp; / &nbsp; TypeScript · Node.js 22.13+ or 24+
 
 [Installation](docs/installation.md) · [Project rules](docs/project.md) · [Code review](docs/review.md) · [Coder](docs/coder.md) · [Memory](docs/learning.md)
 
@@ -21,13 +21,13 @@ Choose a repository, sign in and skip any integrations you don't need.
 
 Ask Codex or Claude Code to **deliver ENG-123**, or pass an issue ID or Linear URL to the CLI.
 
-| To do this | Run |
-| --- | --- |
-| Inspect the issue and get a plan | `harness run ENG-123 --plan` |
-| Review a checked patch locally | `harness run ENG-123 --local` |
-| Open a draft PR and follow CI | `harness run ENG-123` |
-| Send the task to Coder | `harness night ENG-123` |
-| Check the remote run | `harness status ENG-123` |
+| To do this                       | Run                           |
+| -------------------------------- | ----------------------------- |
+| Inspect the issue and get a plan | `harness run ENG-123 --plan`  |
+| Review a checked patch locally   | `harness run ENG-123 --local` |
+| Open a draft PR and follow CI    | `harness run ENG-123`         |
+| Send the task to Coder           | `harness night ENG-123`       |
+| Check the remote run             | `harness status ENG-123`      |
 
 ### What happens before a push
 
@@ -45,20 +45,32 @@ The [feedback skill](skills/delivery-feedback/SKILL.md) records why a follow-up 
 
 ## Inside the repository
 
-| Directory | Responsibility |
-| --- | --- |
-| [src/harness/setup](src/harness/setup) | Installation, diagnostics, project discovery and tool versions |
-| [src/harness/delivery](src/harness/delivery) | Codex, Claude Code, Git, CI and Coder handoff |
-| [src/harness/insights](src/harness/insights) | Local memory, weekly analysis and scheduling |
-| [skills](skills) | Instructions for delivery and follow-up conversations |
-| [config](config) | Pinned third-party skill revisions |
-| [docs](docs) | Guides for users and setup agents |
-| [tests](tests) | Offline tests with temporary Git repositories |
+| Directory                    | Responsibility                                                 |
+| ---------------------------- | -------------------------------------------------------------- |
+| [src/setup](src/setup)       | Installation, diagnostics, project discovery and tool versions |
+| [src/delivery](src/delivery) | Codex, Claude Code, Git, CI and Coder handoff                  |
+| [src/insights](src/insights) | Local memory, weekly analysis and scheduling                   |
+| [skills](skills)             | Instructions for delivery and follow-up conversations          |
+| [config](config)             | Pinned third-party skill revisions                             |
+| [docs](docs)                 | Guides for users and setup agents                              |
+| [tests](tests)               | Offline tests with temporary Git repositories                  |
 
-Start with the [CLI](src/harness/cli.py) or trace a ticket through the [delivery pipeline](src/harness/delivery/pipeline.py).
+Start with the [CLI](src/cli.ts) or trace a ticket through the [delivery pipeline](src/delivery/pipeline.ts).
 
 ```sh
-PYTHONPATH=src python3 -m unittest discover -s tests -v
+npm ci
+npm run check
 ```
 
 Tests simulate hosted services. They need no credentials and publish nothing.
+
+## Evaluate a model
+
+Run the [React 19 and RTK Query challenge](https://github.com/mikhailbartashevich/harness-react-rtkq/tree/challenge) with your local Codex CLI.
+This uses your account. It keeps the patch in a temporary project and never opens a PR.
+
+```sh
+EVAL_MODEL=gpt-6.3-astra EVAL_EFFORT=medium npm run stress
+```
+
+See [model evaluations](docs/evaluations.md) for the setup matrix, acceptance tests and token measurements.

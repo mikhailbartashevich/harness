@@ -28,7 +28,9 @@ launchd on macOS and a systemd user timer on Linux. If the timer is unavailable,
 the next CLI run checks for a missed report. No activity means no notification.
 Reports stay local. Desktop notification delivery depends on the host.
 
-Only short assessments belong in `~/.local/share/harness/memory/`. The agent
+Harness stores short assessments in `~/.local/share/harness/memory.sqlite`.
+On upgrade it imports existing JSON records from the adjacent `memory/` folder once.
+The original files stay in place. The agent
 sees relevant lessons in future prompts. Keep secrets out of all summaries.
 Raw CLI logs stay separate. Coder workers keep their own history.
 

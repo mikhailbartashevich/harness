@@ -4,18 +4,17 @@ Use macOS or Debian 12+ / Ubuntu 24.04+. Setup needs internet access and may
 request package manager permissions. It installs missing tools. Use
 `./setup.sh --dry-run` to preview or `./setup.sh --non-interactive` to skip the agent interview.
 
-| Component | Purpose |
-| --- | --- |
-| [Codex CLI](https://developers.openai.com/codex/cli/) | Analysis and implementation |
-| [Claude Code](https://code.claude.com/docs/en/setup) | Optional review using the selected instructions |
-| [Ponytail](https://github.com/DietrichGebert/ponytail) and [Matt Pocock skills](https://github.com/mattpocock/skills) | Minimal changes and engineering workflows |
-| [Microsoft TokenEconomizer](https://github.com/microsoft/TokenEconomizer/tree/main/plugin) | Plugin for both agents. Inspect hooks before enabling them |
+| Component                                                                                                                                                                                                                | Purpose                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| [Codex CLI](https://developers.openai.com/codex/cli/)                                                                                                                                                                    | Analysis and implementation                                              |
+| [Claude Code](https://code.claude.com/docs/en/setup)                                                                                                                                                                     | Optional review using the selected instructions                          |
+| [Ponytail](https://github.com/DietrichGebert/ponytail) and [Matt Pocock skills](https://github.com/mattpocock/skills)                                                                                                    | Minimal changes and engineering workflows                                |
+| [Microsoft TokenEconomizer](https://github.com/microsoft/TokenEconomizer/tree/main/plugin)                                                                                                                               | Plugin for both agents. Inspect hooks before enabling them               |
 | [Linear](https://linear.app/docs/mcp), [Figma](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/) and [GitHub](https://github.com/github/github-mcp-server/blob/main/docs/remote-server.md) | Remote MCP servers. Linear and GitHub use read-only endpoints by default |
-| Git, GitHub CLI, ast-grep, ripgrep, tmux and Coder CLI | Delivery, search and remote execution |
+| Git, GitHub CLI, ast-grep, ripgrep, tmux and Coder CLI                                                                                                                                                                   | Delivery, search and remote execution                                    |
 
 Skill sources use the commit IDs in [config/sources.json](../config/sources.json). System tools
-and CLIs use the package manager's current versions. The runner uses Python
-3.11+ and its standard library. Setup requires Node 22+ for npm tools.
+and CLIs use the package manager's current versions. Setup builds a portable TypeScript CLI with Node.js 22.13+ (22.x) or 24+. Only the external TokenEconomizer hooks need Python 3.10 or later. Setup checks this separately.
 
 Follow the [setup guide](setup.md) for sign-in and [review instructions](review.md)
 for private review packages. Run `harness doctor` to inspect the local setup.
