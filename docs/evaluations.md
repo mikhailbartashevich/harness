@@ -118,13 +118,13 @@ The [previous report](https://github.com/mikhailbartashevich/harness/blob/18ddbd
 EVAL_MODEL=gpt-6.3-astra EVAL_EFFORT=medium npm run stress
 ```
 
-The [runner](../scripts/workload.ts) fetches a [pinned challenge](https://github.com/mikhailbartashevich/harness-react-rtkq/tree/93ffc1f307d1acdee7e914972643f0892013be87)
+The [runner](../scripts/workload.ts) fetches a [pinned challenge](https://github.com/mikhailbartashevich/harness-react-rtkq/tree/8ba2bc4110b1a729a0a0f88ccd1eebb47c9cc3b6)
 with depth one. It assigns a local bare origin. The reference solution is absent from that history.
 The runner creates a temporary home, uses Codex authentication and skips user configuration.
 A local ticket replaces Linear. The test does not require Coder, Figma, GitHub credentials or a reviewer.
 
 1. Prepare the checkout with Harness. Generate 1,200 typed React views.
-2. Require clean TypeScript 7, Oxlint and Oxfmt checks. Confirm the original 62 failing tests.
+2. Require clean TypeScript 7.1, Oxlint and Oxfmt checks. Confirm the original 62 failing tests.
 3. Run a real Codex implementation through `harness run RTK-19 --local`.
 4. Reject edits outside the two endpoint files. Verify the suite is unchanged and no branch was pushed.
 5. Check types and lint independently. Repeat all 63 tests three times.

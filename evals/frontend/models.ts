@@ -38,7 +38,7 @@ async function generate(model: string, effort: string, task: string) {
             : task === "route" || task === "contrast"
               ? read("fixtures/AppRoutes.tsx")
               : read("fixtures/client.md");
-    const input = `Produce a single complete solution.tsx file for React 19.3, strict TypeScript 7, automatic JSX, DOM and ES2023. react-hook-form 7.94 is available.
+    const input = `Produce a single complete solution.tsx file for React 19.3, strict TypeScript 7.1, automatic JSX, DOM and ES2023. react-hook-form 7.94 is available.
 No tools, no file reads, no networking during generation. No extra dependencies. Return only file contents in source.
 ${task === "contrast" ? read("tasks/route.md") + "\nChoose distinct input and response values so the final UI proves which source it used." : read("tasks/" + task + ".md")}
 ${context}`;

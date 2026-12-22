@@ -74,6 +74,10 @@ The measured choices prioritize passed checks, missed defects and output tokens.
 
 Keep external regressions, add new blind tickets from actual corrections, and log false alarms separately. Compare the extra context cost of a test worker against defects it alone catches. Test more design states on mobile and desktop. Keep the current defaults until an independent sample shows a repeatable gain.
 
+## Compiler update
+
+The current runner uses TypeScript 7.1.2. Recompiling the same 210 frontend submissions preserved every type-check result. The same 198 passed and 12 failed. Rescoring all 1,000 TypeScript repairs also produced identical results. The timing, token counts and model scores above remain the original TypeScript 7.0.2 measurements.
+
 ## Reproduce
 
 Use Node 26 and an authenticated Codex CLI. The recorded environment used Node 26.15.1, TypeScript 7.0.2 and Codex CLI 0.172.0 on macOS arm64. Start with `npm ci`. The [frontend instructions](../evals/frontend) cover dependencies, client generation, Chromium and isolated scoring. Inspect generated code and run it in a disposable environment. Only regeneration calls the model.

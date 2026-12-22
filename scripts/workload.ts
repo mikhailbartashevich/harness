@@ -34,7 +34,7 @@ const env = {
 };
 const command = (file: string, args: string[]) => execaSync(file, args, { cwd: repo, env }).stdout;
 const cli = process.env.EVAL_CLI ?? join(base, "dist/harness.mjs");
-const challenge = "93ffc1f307d1acdee7e914972643f0892013be87";
+const challenge = "8ba2bc4110b1a729a0a0f88ccd1eebb47c9cc3b6";
 const remote =
   process.env.EVAL_REPO ?? "https://github.com/mikhailbartashevich/harness-react-rtkq.git";
 mkdirSync(repo);
@@ -51,7 +51,7 @@ mkdirSync(bin, { recursive: true });
 const ticket = `RTK-19. Fix list caching and optimistic rename. Isolate tenants, pages and filters.
 Scope Item tags to tenant:id. Update every matching cached list and detail immediately, without refetch.
 Handle overlapping success and failure in either order. Roll back to the correct per-entry snapshot.
-Preserve React 19 hooks, wire types, strict TypeScript 7 and public signatures.
+Preserve React 19 hooks, wire types, strict TypeScript 7.1 and public signatures.
 Only edit src/queries.ts and src/edits.ts. Existing checks.test.ts is the acceptance suite.
 Do not touch tests, generated views, config, dependencies or Git. Use branch codex/rtk-19.
 Do not access external services. Harness runs the checks.`;
@@ -87,7 +87,8 @@ const run = async (args: string[]) => {
 const prepareMs = await run(["prepare"]);
 console.log("Prepared in", prepareMs, "ms");
 console.log(command("npm", ["run", "generate"]));
-console.log(command("node_modules/.bin/tsc", ["--version"]));
+const typescript = command("node_modules/.bin/tsc", ["--version"]).replace(/^Version /, "");
+console.log("TypeScript", typescript);
 const history = join(home, ".local/share/harness");
 async function check(script: string) {
   const result = await execa("npm", ["run", script], { cwd: repo, env, reject: false });
@@ -149,6 +150,7 @@ const summary = {
   model,
   effort,
   node: process.version,
+  typescript,
   prepareMs,
   deliveryMs,
   files,

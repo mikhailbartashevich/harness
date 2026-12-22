@@ -44,7 +44,7 @@ export function batch(stage: Stage, round: number, offset: number) {
         ? "Independently review each proposed snippet against its stated contract. Assume valid surrounding declarations, correct imports and idiomatic React 19 and Testing Library. Check behavior under realistic timing and boundary cases. PASS if correct, FIX if it has a concrete defect. Ignore style, missing type annotations, unused variables and out-of-scope concerns."
         : stage === "review"
           ? "Independently review each TypeScript arrow function against its contract. PASS if correct, FIX if it has a concrete defect. Ignore style and unused parameters. Assume strict TypeScript and ES2024."
-          : "Fix each failing TypeScript arrow function. Return ONLY the replacement expression after =>, as a string. No statements or type assertions. Use standard JavaScript, no side effects or external calls. Code must typecheck with strict TS 7 and ES2024. Wrap object literals in parentheses.";
+          : "Fix each failing TypeScript arrow function. Return ONLY the replacement expression after =>, as a string. No statements or type assertions. Use standard JavaScript, no side effects or external calls. Code must typecheck with strict TS 7.1 and ES2024. Wrap object literals in parentheses.";
   const result =
     stage === "analysis"
       ? z.strictObject({

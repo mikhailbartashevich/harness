@@ -2,8 +2,8 @@
 
 [Repeated trials](../../docs/model-results.md) · [Original results](results.json) · [Analysis](../../docs/evaluations.md) · [Profile tables](../../docs/measurements.md)
 
-Use Node 26 and an authenticated Codex CLI. Generation consumes model usage. Prepare a separate
-[demo checkout](https://github.com/mikhailbartashevich/harness-react-rtkq/tree/88267069d3026cda3147f5138da452ea08d2a988) with `npm ci`.
+Use Node 26 and an authenticated Codex CLI. The local compiler is TypeScript 7.1.2. Generation consumes model usage. Prepare a separate
+[demo checkout](https://github.com/mikhailbartashevich/harness-react-rtkq/tree/fa721558c5f8634d29078d7b07106e7b4a6cabe1) with `npm ci`.
 From the Harness root run the following commands.
 
 ```sh
@@ -32,6 +32,6 @@ EVAL_DEMO=/path/to/harness-react-rtkq node checks/story.ts
 On Linux with restricted user namespaces use a sandbox-capable host for Chromium.
 The Storybook check can use system Chrome via `STORYBOOK_BROWSER=chrome`.
 Inspect `artifacts/<model>.<effort>.<task>/result.json`, compiler logs, screenshots and diffs.
-Use `RESCORE=1` to repeat cached browser and mutation checks. The story runner rebuilds the demo with the selected candidates.
+After a compiler change, set `RESCORE=1` for the browser, mutation and Storybook checks to refresh cached results. The story runner rebuilds the demo with the selected candidates.
 A failed candidate is a recorded observation. Check the `ok` field. Infrastructure errors interrupt scoring.
 The checked-in results contain metadata only. From the repository root, `npm run report` rebuilds the tables from the published JSON.

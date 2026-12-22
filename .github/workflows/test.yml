@@ -42,7 +42,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: mikhailbartashevich/harness-react-rtkq
-          ref: 88267069d3026cda3147f5138da452ea08d2a988
+          ref: fa721558c5f8634d29078d7b07106e7b4a6cabe1
           path: reference
           persist-credentials: false
       - run: npm ci --prefix reference --ignore-scripts
